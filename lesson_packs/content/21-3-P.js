@@ -4,7 +4,7 @@ module.exports = {
   kind: 'practice',
   session: 3,
   partTitle: 'صفحة جدول التوقيت بالألوان والخطوط',
-  prior: 'وسوم الجدول (table، caption، tr، th، td)، قاعدة CSS وخصائص الألوان والخطوط (الحصة النظرية 3)، المجلد `mysite` ودورة «عدّل ← احفظ ← حدّث».',
+  prior: 'وسوم الجدول (table، caption، tr، th، td)، قاعدة CSS وخصائص الألوان والخطوط (الحصة النظرية 3)، المجلد `mysite` وحلقة العمل «أعدّل ← أحفظ ← أحدّث».',
   materials: ['حواسيب المخبر', 'المفكرة أو Visual Studio Code', 'المتصفح', 'ورقة العمل', 'معلومات وصورة عن الولاية (للتحضير)'],
 
   situation:
@@ -14,7 +14,7 @@ module.exports = {
     'أنشئ صفحة فيها جدول بعنوان وصف عناوين وصفوف بيانات متساوية الخلايا.',
     'أنسّق الصفحة والجدول بقواعد CSS للألوان والخطوط والإطار.',
     'أجرّب قيمًا مختلفة للخصائص وألاحظ أثرها في المتصفح.',
-    'أحضّر مجلد مشروعي النهائي ومعلوماته.',
+    'أحضّر مجلد مشروعي النهائي وملفّيه ومعلوماته.',
   ],
 
   sections: [
@@ -28,9 +28,9 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: '<table>\n  <[[caption]]>توقيت الأحد</caption>\n  <tr><[[th]]>الساعة</th><th>المادة</th></tr>\n  <tr><[[td]]>8 - 9</td><td>الرياضيات</td></tr>\n  <tr><td>9 - 10</td><td>الإعلام الآلي</td></tr>\n</[[table]]>' },
+              { type: 'code', text: '<[[table]]>\n  <[[caption]]>توقيت الأحد</[[caption]]>\n  <tr><[[th]]>الساعة</[[th]]><th>المادة</th></tr>\n  <tr><[[td]]>8 - 9</[[td]]><td>الرياضيات</td></tr>\n  <tr><td>9 - 10</td><td>الإعلام الآلي</td></tr>\n</[[table]]>' },
             ],
-            [{ type: 'diagram', name: 'browser', opts: { w: 300, url: 'file:///C:/mysite/timetable.html', tab: 'جدول التوقيت', lines: [{ s: 'p', text: 'توقيت الأحد' }, { s: 'table', text: 'الساعة,المادة|8 - 9,الرياضيات|9 - 10,الإعلام الآلي' }] } }],
+            [{ type: 'diagram', name: 'browser', opts: { w: 300, url: '…/Documents/mysite/timetable.html', tab: 'جدول التوقيت', lines: [{ s: 'p', text: 'توقيت الأحد' }, { s: 'table', text: 'الساعة,المادة|8 - 9,الرياضيات|9 - 10,الإعلام الآلي' }] }, caption: 'بعد النشاط 13؛ قبله يظهر الجدول دون إطار' }],
           ],
         },
         {
@@ -55,7 +55,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: '<style>\n  body { [[font-family]]: Tahoma; }\n  caption { [[font-size]]: 22px;\n            color: #006233; }\n  th { [[background-color]]: lightgray; }\n  th, td { [[border]]: 1px solid #555;\n           padding: 8px; }\n</style>' },
+              { type: 'code', text: '<style>\n  body { [[font-family]]: Tahoma; }\n  caption { [[font-size]]: 22px;\n            color: #006233; }\n  table { border-collapse: collapse; }\n  th { [[background-color]]: lightgray; }\n  th, td { [[border]]: 1px solid #555;\n           padding: 8px; }\n</style>' },
             ],
             [
               {
@@ -63,10 +63,10 @@ module.exports = {
                 head: ['جرّب', 'ماذا تغيّر؟'],
                 rowHead: false,
                 rows: [
-                  ['`color: navy;` في `caption`', '[[لون العنوان]] صار أزرق داكنًا'],
-                  ['`font-size: 30px;`', '[[حجم الخط]] كبر'],
-                  ['`background-color: yellow;` في `td`', '[[خلفية]] خلايا البيانات صفراء'],
-                  ['`padding: 20px;`', '[[الفراغ الداخلي]] للخلايا اتّسع'],
+                  ['القيمة `navy` للون العنوان', '[[لون العنوان]] صار أزرق داكنًا'],
+                  ['القيمة `30px` لحجم خط العنوان', '[[حجم الخط]] كبر'],
+                  ['خلفية `yellow` لخلايا `td`', '[[خلفية]] خلايا البيانات صفراء'],
+                  ['فراغ داخلي `20px`', '[[الفراغ الداخلي]] للخلايا اتّسع'],
                 ],
               },
             ],
@@ -92,7 +92,7 @@ module.exports = {
             ['صورة باسم لاتيني', '[[landmark.jpg]]'],
           ],
         },
-        { type: 'practice', text: 'أنشئ المجلد `wilaya` وبداخله المجلد `images` (للصفحتين `index.html` و`page2.html` لاحقًا)، وضع فيه صورتك بعد التأكد من حقّ استعمالها.' },
+        { type: 'practice', text: 'أنشئ داخل المستندات المجلد `wilaya` وبداخله المجلد `images` وضع فيه صورتك بعد التأكد من حقّ استعمالها. ثم احفظ نسخة من `timetable.html` داخل `wilaya` مرتين: باسم `index.html` وباسم `page2.html` (الهيكل وعنصر `<style>` جاهزان)، وغيّر `<title>` في كل واحدة.' },
       ],
     },
   ],
@@ -101,7 +101,7 @@ module.exports = {
     title: 'خلاصة: جدول منسّق',
     rows: [
       ['بناء الجدول', 'صف بعد صف، وعدد الخلايا [[متساوٍ]] في كل الصفوف'],
-      ['الإطار', '`border` على الخلايا `th` و`td`، و`padding` للفراغ الداخلي'],
+      ['الإطار', '`border` على الخلايا `th` و`td`، و`padding` للفراغ الداخلي، و`border-collapse` لدمج الحدود'],
       ['الألوان', '`color` للنص و`background-color` للخلفية، [[بالاسم]] أو [[بالرمز]]'],
       ['الخطوط', '`font-family` للنوع و`font-size` للحجم'],
       ['المشروع', 'مجلد [[wilaya]] فيه الصفحتان ومجلد [[images]]'],
@@ -109,7 +109,7 @@ module.exports = {
   },
 
   assessment: {
-    title: 'تقويم تحصيلي',
+    title: 'تقويم: أوظّف ما تعلّمت',
     items: [
       { type: 'p', text: 'كتب زميلك هذا الجدول فظهرت خانة «17.5» تحت عمود «المادة». اكتشف الخطأ:' },
       { type: 'code', text: '<tr><th>المادة</th><th>العلامة</th></tr>\n<tr><td>الرياضيات</td><td>15</td></tr>\n<tr><td>17.5</td></tr>' },
@@ -172,9 +172,9 @@ module.exports = {
       {
         name: 'تحضير المشروع — نشاط 14',
         minutes: 10,
-        indicator: 'يحضّر مجلد مشروعه ومعلوماته.',
+        indicator: 'يحضّر مجلد مشروعه وملفّيه ومعلوماته.',
         teacher: ['يعرض مطلوب المشروع باختصار وبنية المجلد.', 'يتحقق من المعلومات والصورة عند كل تلميذ.'],
-        student: ['ينشئ wilaya وimages ويملأ جدول المعلومات.'],
+        student: ['ينشئ wilaya وimages ويحفظ فيه index.html وpage2.html انطلاقًا من timetable.html.', 'يملأ جدول المعلومات (يُكمله في المنزل إن لم يكفِ الوقت).'],
         strategy: 'العمل الفردي الموجّه',
         means: 'الحواسيب، ورقة العمل',
         eval: 'هل الصورة داخل المجلد images باسم لاتيني؟',

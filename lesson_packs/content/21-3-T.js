@@ -8,7 +8,7 @@ module.exports = {
   materials: ['جهاز العرض', 'السبورة', 'المتصفح', 'ورقة الدرس'],
 
   situation:
-    'تريد أن تعرض نتائج الفصل الأول في صفحتك: المواد وعلاماتها. وتريد أيضًا أن تلوّن كل العناوين بأخضر العلم الوطني وتضع إطارًا حول الجدول. وجدت في كتاب قديم وسومًا مثل `<font>` و`<center>`، لكن معلّمك قال إنها ملغاة.',
+    'تريد أن تعرض نتائج الفصل الأول في صفحتك: المواد وعلاماتها. وتريد أيضًا أن تلوّن كل العناوين بأخضر العلم الوطني وتضع إطارًا حول الجدول. وجدت في كتاب قديم وسومًا مثل `<font>` و`<center>`، لكن أستاذك قال إنها ملغاة.',
   question: 'كيف أعرض بيانات في جدول؟ وكيف أجمّل صفحتي بطريقة حديثة؟',
   objectives: [
     'أنشئ جدولًا بعنوان وصف عناوين وصفوف بيانات.',
@@ -27,7 +27,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [{ type: 'code', text: '<table>\n  <caption>نتائج الفصل الأول</caption>\n  <tr><th>المادة</th><th>العلامة</th></tr>\n  <tr><td>الرياضيات</td><td>15</td></tr>\n  <tr><td>الإعلام الآلي</td><td>17.5</td></tr>\n</table>' }],
-            [{ type: 'diagram', name: 'browser', opts: { w: 300, url: 'file:///C:/mysite/results.html', tab: 'نتائجي', lines: [{ s: 'p', text: 'نتائج الفصل الأول' }, { s: 'table', text: 'المادة,العلامة|الرياضيات,15|الإعلام الآلي,17.5' }] } }],
+            [{ type: 'diagram', name: 'browser', opts: { w: 300, url: '…/Documents/mysite/results.html', tab: 'نتائجي', lines: [{ s: 'p', text: 'نتائج الفصل الأول' }, { s: 'table', text: 'المادة,العلامة|الرياضيات,15|الإعلام الآلي,17.5' }] }, caption: 'الإطار في الرسم للتوضيح فقط: المتصفح يعرض الجدول دون إطار حتى نضيفه بـ CSS' }],
           ],
         },
         {
@@ -65,12 +65,12 @@ module.exports = {
           type: 'diagram',
           name: 'url',
           opts: { parts: [{ text: 'h1', label: 'المحدِّد', tone: 'blue' }, { text: '{ color', label: 'الخاصية', tone: 'amber' }, { text: ': darkgreen;', label: 'القيمة', tone: 'green' }, { text: '}', label: 'نهاية القاعدة', tone: 'teal' }] },
-          caption: 'قاعدة CSS: كل سطر ينتهي بفاصلة منقوطة، والقاعدة بين حاضنتين',
+          caption: 'قاعدة CSS: كل تصريح (خاصية: قيمة) ينتهي بفاصلة منقوطة، والقاعدة كلها بين حاضنتين',
         },
         {
           type: 'split',
           blocks: [
-            [{ type: 'code', text: '<style>\n  body { font-family: Tahoma;\n         font-size: 18px; }\n  h1 { color: #006233;\n       text-align: center; }\n  th { background-color: lightgray; }\n  th, td { border: 1px solid #555;\n           padding: 8px; }\n</style>' }],
+            [{ type: 'code', text: '<style>\n  body { font-family: Tahoma;\n         font-size: 18px; }\n  h1 { color: #006233;\n       text-align: center; }\n  table { border-collapse: collapse; }\n  th { background-color: lightgray; }\n  th, td { border: 1px solid #555;\n           padding: 8px; }\n</style>' }],
             [
               {
                 type: 'table',
@@ -83,6 +83,7 @@ module.exports = {
                   ['`text-align`', '[[محاذاة]] النص'],
                   ['`border`', '[[إطار]] حول العنصر'],
                   ['`padding`', 'فراغ [[داخلي]]'],
+                  ['`border-collapse`', '[[دمج]] حدود الخلايا المتجاورة'],
                 ],
               },
             ],
@@ -100,7 +101,8 @@ module.exports = {
           ],
         },
         { type: 'note', tone: 'tip', title: 'كيف نكتب اللون؟', items: ['باسمه الإنجليزي: `red` و`navy` و`darkgreen` و`lightgray`.', 'أو برمزه: علامة # ثم [[ستة رموز]]، مثل `#006233` (أخضر العلم الوطني).', 'نعدّل [[سطرًا واحدًا]] في `<style>` فيتغيّر المظهر في الصفحة كلها.'] },
-        { type: 'practice', text: 'اكتب قاعدة CSS تجعل كل الفقرات بلون أزرق داكن `navy` وحجم 18 بكسل.' },
+        { type: 'practice', text: 'أكمل قاعدة CSS التي تجعل كل الفقرات بلون أزرق داكن `navy` وحجم 18 بكسل:' },
+        { type: 'code', text: 'p { [[color]]: navy;\n    [[font-size]]: 18px; }' },
       ],
     },
   ],
@@ -108,12 +110,12 @@ module.exports = {
   summary: {
     title: 'خلاصة: الجداول والألوان والخطوط',
     rows: [
-      ['الجدول', '`<table>` · `<caption>` [[العنوان]] · `<tr>` [[صف]] · `<th>` [[عنوان]] · `<td>` [[بيانات]]'],
+      ['الجدول', '`<table>` · `<caption>` [[عنوان الجدول]] · `<tr>` [[صف]] · `<th>` [[خلية عنوان]] · `<td>` [[خلية بيانات]]'],
       ['متى؟', 'لعرض [[البيانات]] فقط، لا لترتيب الصفحة'],
       ['CSS', 'تحدّد [[المظهر]]، في `<style>` داخل [[الرأس]]'],
       ['الألوان والخطوط', '`color` · `background-color` · `font-family` · `font-size`'],
       ['القاعدة', '[[المحدِّد]] ثم بين حاضنتين [[الخاصية]] و[[القيمة]] وفاصلة منقوطة'],
-      ['الوسوم القديمة', '`<font>` و`<center>` و`bgcolor` [[ملغاة]]: نعوّضها بـ CSS'],
+      ['الوسوم القديمة', '`<font>` و`<center>` و`bgcolor` **ملغاة**: نعوّضها بـ CSS'],
     ],
   },
 
@@ -173,7 +175,7 @@ module.exports = {
         minutes: 22,
         indicator: 'يكتب قواعد CSS للألوان والخطوط ويعوّض الوسوم الملغاة.',
         teacher: ['يطرح سؤال العناوين العشرة.', 'يفكّك قاعدة CSS: المحدِّد، الخاصية، القيمة.', 'يعرض مثال الجدول المنسّق ويقارن القديم بالحديث.'],
-        student: ['يملأ جدول الخصائص وجدول القديم/الحديث.', 'يكتب قاعدة «أتدرّب».'],
+        student: ['يملأ جدول الخصائص وجدول القديم/الحديث.', 'يكمل قاعدة «أتدرّب».'],
         strategy: 'المقارنة (قديم/حديث)',
         means: 'جهاز العرض',
         eval: 'ما القاعدة التي تجعل الفقرات زرقاء؟',
