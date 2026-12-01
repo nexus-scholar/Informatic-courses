@@ -39,5 +39,6 @@ The core objective is to **modernize and upgrade the textbook and lesson content
    - Whenever any `.md` file in `courses/lessons/` is modified, run `python courses/convert_lessons.py` to regenerate the HTML files.
 
 ## Reusable teaching workflows
-- Project skills are under `.agents/skills/`: use `lesson-production` for one-unit modernization and `assessment-builder` for classroom assessment packs.
+- Project skills are under `.agents/skills/`: use `lesson-production` for one-unit modernization, `assessment-builder` for classroom assessment packs, and `lesson-packs` for session lesson plans (مذكرات), teacher/student sheets and classroom slides.
+- `lesson_packs/` holds the generator for those session packs (`node lesson_packs/build.js`); its `README.md` explains setup on a new computer (Node, bundled Tajawal font, PowerPoint) and where to edit content and design.
 - The read-only `curriculum_auditor` custom agent lives in `.codex/agents/`; use it for bounded alignment or staleness audits before broad changes.

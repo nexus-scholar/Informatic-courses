@@ -1,0 +1,19 @@
+{
+  "name": "lesson_packs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.16.2",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "docx-preview": "^0.4.1",
+    "jszip": "^3.10.2"
+  }
+}
