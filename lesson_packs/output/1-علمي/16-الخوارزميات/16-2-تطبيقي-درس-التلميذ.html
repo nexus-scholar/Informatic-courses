@@ -10,7 +10,7 @@
   body { font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif; color: #111816; font-size: 11pt; font-weight: 500; line-height: 1.7; margin: 0; }
   h1, h2, h3, h4, b, th, .lbl, .card-h { font-weight: 800; }
   b { color: #0B2A30; }
-  code { font-family: Consolas, 'Courier New', monospace; background: #EDE8DC; border: 1.4px solid #9FB4B0; border-radius: 4px; padding: 0 4px; font-size: .9em; unicode-bidi: isolate; white-space: nowrap; }
+  code { font-family: Consolas, 'Courier New', monospace; background: #EDE8DC; border: 1.4px solid #9FB4B0; border-radius: 4px; padding: 0 4px; font-size: .9em; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   .k { color: transparent; border-bottom: 1.6px dotted #3F4D4A; padding: 0 1.2em; letter-spacing: .3em; -webkit-text-fill-color: transparent; display: inline-block; min-width: 5em; line-height: 1.5; }
   code .k, .en .k {  }
 
@@ -84,7 +84,8 @@
   .note-t { font-weight: 700; color: #0B2A30; }
   .note ul { margin: 0; padding-inline-start: 18px; }
 
-  .code { background: #0B2A30; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; white-space: pre-wrap; margin: 6px 0; }
+  .code { background: #0B2A30; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; direction: ltr; unicode-bidi: isolate; white-space: pre-wrap; margin: 6px 0; }
+  bdi.ar { font-family: 'Tajawal', 'Segoe UI', sans-serif; font-size: 1.08em; unicode-bidi: isolate; letter-spacing: 0; }
   .code .k { border-bottom-color: #9FB; }
 
   .fig { text-align: center; margin: 6px 0; break-inside: avoid; }
@@ -128,10 +129,10 @@
 Var
     <span class="k">a, b, s : Integer</span>
 Begin
-    Write("أدخل عددين‎")
+    Write("<bdi class="ar" dir="rtl">أدخل عددين</bdi>‎")
     <span class="k">Read(a, b)</span>
     <span class="k">s ← a + b</span>
-    <span class="k">Write("المجموع‎", s)</span>
+    <span class="k">Write("<bdi class="ar" dir="rtl">المجموع</bdi>‎", s)</span>
 End</pre><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 108" width="658" height="108" font-family="Tajawal, 'Segoe UI', sans-serif">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2A30"/></marker>
@@ -144,9 +145,9 @@ Var
 Begin
     Read(a, b)
     <span class="k">If</span> a &gt; b <span class="k">Then</span>
-        Write("الأكبر هو‎", a)
+        Write("<bdi class="ar" dir="rtl">الأكبر هو</bdi>‎", a)
     <span class="k">Else</span>
-        Write("الأكبر هو‎", b)
+        Write("<bdi class="ar" dir="rtl">الأكبر هو</bdi>‎", b)
     <span class="k">EndIf</span>
 End</pre></div><div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406 386" width="406" height="386" font-family="Tajawal, 'Segoe UI', sans-serif">
   <defs>

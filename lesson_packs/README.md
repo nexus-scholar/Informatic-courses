@@ -54,7 +54,7 @@ node lesson_packs/build.js --only=sheet    # الأوراق فقط (memo, sheet,
 
 - ترميز داخلي: `[[كلمة]]` = كلمة تُحفظ (حمراء عند الأستاذ، فراغ عند التلميذ) · `**غامق**` · `` `كود` ``.
 - الكتل: `activity`, `conclude`, `practice`, `sub`, `p`, `cards`, `table`, `steps`, `note`, `code`, `diagram`, `answer`, `split`.
-- المخططات (`{ type: 'diagram', name, opts, caption, draw }`): `star`, `star-ip`, `bus`, `ring`, `hub-switch`, `process`, `tree`, `flow`, `flow-symbols`, `grid`, `bars`, `page`. الخيار `draw: true` يجعلها إطارًا فارغًا يرسم فيه التلميذ.
+- المخططات (`{ type: 'diagram', name, opts, caption, draw }`): `star`, `star-ip`, `bus`, `ring`, `hub-switch`, `process`, `tree`, `flow`, `flow-symbols`, `grid`, `bars`, `page`, `url` (تشريح عنوان URL أو بريد)، `browser` (نافذة متصفح تعرض نتيجة صفحة). الخيار `draw: true` يجعلها إطارًا فارغًا يرسم فيه التلميذ.
 - مراحل المذكرة في `memo.phases` ومجموع دقائقها 60.
 - أمثلة كاملة: `content/06-1-T.js` (نظري) و`content/06-2-P.js` (تطبيقي).
 

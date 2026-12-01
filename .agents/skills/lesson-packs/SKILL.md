@@ -23,7 +23,8 @@ Everything lives in `lesson_packs/` (see its `README.md` for the Arabic user gui
 - `[[...]]` = words students must memorise (red in teacher copy and slides, blanks in student copy). `**bold**`, `` `code` `` (LTR).
 - Arabic first; English glosses only — no French (pending course-wide removal). Modern tools: Windows 11, Microsoft 365.
 - Each week = one theory + one practical session of 60 min; `memo.phases` (التهيئة, وضعية الانطلاق, بناء التعلّمات — …, التقويم والاستثمار) must sum to 60 and fill indicator/teacher/student/strategy/means/eval.
-- Add diagrams wherever they ease the explanation (`lib/diagrams.js`: star, star-ip, bus, ring, hub-switch, process, tree, flow (if/while), flow-symbols, grid (spreadsheet/trace table), bars, page). `draw: true` turns one into an empty drawing frame on the student sheet.
+- Add diagrams wherever they ease the explanation (`lib/diagrams.js`: star, star-ip, bus, ring, hub-switch, process, tree, flow (if/while), flow-symbols, grid (spreadsheet/trace table), bars, page, url (URL / e-mail anatomy), browser (rendered page mock: h1/h2/p/link/li/oli/img/btn/table)).
+- Arabic inside `code` (e.g. `<h1>مرحبًا</h1>`) is isolated automatically on the sheets, so tags keep their order. Avoid code inside Arabic `answer` text; rephrase or use a fill-in `code` block. `draw: true` turns one into an empty drawing frame on the student sheet.
 - Sheets must not split a block across pages (handled by CSS + short-section keep logic); check the PDFs.
 - Projection on a white wall: keep the saturated palette in `config.js`; do not introduce light-coloured text.
 - Pseudocode follows `.agents/rules/pseudocode_conventions.md`; office steps follow `.agents/rules/office_conventions.md`.

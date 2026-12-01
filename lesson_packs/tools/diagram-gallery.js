@@ -3,6 +3,8 @@ const { chromium } = require('playwright');
 const d = require('../lib/diagrams');
 
 const samples = [
+  ['url', { parts: [{ text: 'https://', label: 'البروتوكول' }, { text: 'www.education.gov.dz', label: 'اسم النطاق' }, { text: '/ar/examens', label: 'المسار' }] }],
+  ['browser', { url: 'file:///C:/site/index.html', tab: 'ولايتي', lines: [{ s: 'h1', text: 'مرحبًا بكم في ولاية بسكرة' }, { s: 'p', text: 'عاصمة الزيبان وبوابة الصحراء.' }, { s: 'h2', text: 'أهم المعالم' }, { s: 'li', text: 'شرفات غوفي' }, { s: 'li', text: 'حمام الصالحين' }, { s: 'img', text: 'صورة الواحات' }, { s: 'link', text: 'زيارة موقع الولاية' }, { s: 'table', text: 'المعلم,النوع|غوفي,طبيعي|القنطرة,تاريخي' }] }],
   ['star', {}], ['bus', {}], ['ring', {}], ['hub-switch', {}],
   ['process', { items: [{ icon: '📄', text: 'المستند الرئيسي', sub: 'Main document', tone: 'blue' }, { icon: '📇', text: 'مصدر البيانات', sub: 'Data source', tone: 'amber' }, { icon: '📬', text: 'رسائل مدمجة', sub: 'Merged letters', tone: 'green' }], ops: ['+', '='] }],
   ['tree', { root: 'تصنيف الشبكات', children: [{ text: 'وسيلة الربط', children: [{ text: 'سلكية' }, { text: 'لاسلكية' }] }, { text: 'الامتداد', children: [{ text: 'PAN' }, { text: 'LAN' }, { text: 'MAN' }, { text: 'WAN' }] }, { text: 'العلاقة', children: [{ text: 'خادم/زبون' }, { text: 'ند للند' }] }] }],

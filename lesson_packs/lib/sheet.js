@@ -14,11 +14,15 @@ function inline(str) {
       const t = esc(r.text);
       if (r.key) return `<span class="k">${t}</span>`;
       if (r.bold) return `<b>${t}</b>`;
-      if (r.code) return `<code dir="ltr">${t}</code>`;
+      if (r.code) return `<code dir="ltr">${isolateArabic(t)}</code>`;
       return t;
     })
     .join('');
 }
+
+// Inside left-to-right code, isolate Arabic phrases so tags keep their order and letters join.
+const AR = /([؀-ۿﭐ-﷿ﹰ-﻿](?:[؀-ۿﭐ-﷿ﹰ-﻿ً-ٟ ،.!?:]*[؀-ۿﭐ-﷿ﹰ-﻿ً-ٟ])?)/g;
+const isolateArabic = (html) => html.split(/(<[^>]+>)/).map((p) => (p.startsWith('<') ? p : p.replace(AR, '<bdi class="ar" dir="rtl">$1</bdi>'))).join('');
 
 const label = (txt, cls) => `<span class="lbl ${cls}">${txt}</span>`;
 
@@ -44,7 +48,7 @@ function block(b) {
       return `<div class="note ${b.tone || 'tip'}"><div class="note-t">${b.tone === 'warn' ? '⚠' : '💡'} ${inline(b.title || '')}</div>${body}</div>`;
     }
     case 'code':
-      return `<pre class="code" dir="ltr">${inline(b.text)}</pre>`;
+      return `<pre class="code" dir="ltr">${isolateArabic(inline(b.text))}</pre>`;
     case 'cards': {
       const cols = b.cols || b.items.length;
       return `<div class="cards" style="grid-template-columns:repeat(${cols},1fr)">${b.items
@@ -87,7 +91,7 @@ function css(mode) {
   body { font-family: ${cfg.fonts.sheet}; color: #${C.text}; font-size: 11pt; font-weight: 500; line-height: 1.7; margin: 0; }
   h1, h2, h3, h4, b, th, .lbl, .card-h { font-weight: 800; }
   b { color: #${C.ink}; }
-  code { font-family: Consolas, 'Courier New', monospace; background: #${C.sand}; border: 1.4px solid #${C.line}; border-radius: 4px; padding: 0 4px; font-size: .9em; unicode-bidi: isolate; white-space: nowrap; }
+  code { font-family: Consolas, 'Courier New', monospace; background: #${C.sand}; border: 1.4px solid #${C.line}; border-radius: 4px; padding: 0 4px; font-size: .9em; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   .k { ${student
     ? `color: transparent; border-bottom: 1.6px dotted #${C.muted}; padding: 0 1.2em; letter-spacing: .3em; -webkit-text-fill-color: transparent; display: inline-block; min-width: 5em; line-height: 1.5;`
     : `color: #${C.key}; font-weight: 700; background: #${C.keySoft}; border-radius: 3px; padding: 0 3px;`} }
@@ -163,7 +167,8 @@ function css(mode) {
   .note-t { font-weight: 700; color: #${C.ink}; }
   .note ul { margin: 0; padding-inline-start: 18px; }
 
-  .code { background: #${C.ink}; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; white-space: pre-wrap; margin: 6px 0; }
+  .code { background: #${C.ink}; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; direction: ltr; unicode-bidi: isolate; white-space: pre-wrap; margin: 6px 0; }
+  bdi.ar { font-family: 'Tajawal', 'Segoe UI', sans-serif; font-size: 1.08em; unicode-bidi: isolate; letter-spacing: 0; }
   .code .k { ${student ? `border-bottom-color: #9FB;` : `background: transparent; color: #FFB4A8;`} }
 
   .fig { text-align: center; margin: 6px 0; break-inside: avoid; }

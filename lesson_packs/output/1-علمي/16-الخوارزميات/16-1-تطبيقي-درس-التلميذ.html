@@ -10,7 +10,7 @@
   body { font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif; color: #111816; font-size: 11pt; font-weight: 500; line-height: 1.7; margin: 0; }
   h1, h2, h3, h4, b, th, .lbl, .card-h { font-weight: 800; }
   b { color: #0B2A30; }
-  code { font-family: Consolas, 'Courier New', monospace; background: #EDE8DC; border: 1.4px solid #9FB4B0; border-radius: 4px; padding: 0 4px; font-size: .9em; unicode-bidi: isolate; white-space: nowrap; }
+  code { font-family: Consolas, 'Courier New', monospace; background: #EDE8DC; border: 1.4px solid #9FB4B0; border-radius: 4px; padding: 0 4px; font-size: .9em; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   .k { color: transparent; border-bottom: 1.6px dotted #3F4D4A; padding: 0 1.2em; letter-spacing: .3em; -webkit-text-fill-color: transparent; display: inline-block; min-width: 5em; line-height: 1.5; }
   code .k, .en .k {  }
 
@@ -84,7 +84,8 @@
   .note-t { font-weight: 700; color: #0B2A30; }
   .note ul { margin: 0; padding-inline-start: 18px; }
 
-  .code { background: #0B2A30; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; white-space: pre-wrap; margin: 6px 0; }
+  .code { background: #0B2A30; color: #E8F1EF; border-radius: 8px; padding: 6px 12px; font-family: Consolas, monospace; font-size: 9.5pt; text-align: left; direction: ltr; unicode-bidi: isolate; white-space: pre-wrap; margin: 6px 0; }
+  bdi.ar { font-family: 'Tajawal', 'Segoe UI', sans-serif; font-size: 1.08em; unicode-bidi: isolate; letter-spacing: 0; }
   .code .k { border-bottom-color: #9FB; }
 
   .fig { text-align: center; margin: 6px 0; break-inside: avoid; }
@@ -125,7 +126,7 @@
   </div>
   <section class="sec"><div class="sec-h"><span class="n">4</span><h2>أنواع البيانات</h2><span class="en" dir="ltr">Data types</span></div>
       <div class="sec-b"><div class="row act"><span class="lbl l-act">نشاط 3</span><div class="body">لماذا رفض التطبيق «خمسة عشر» في خانة السن؟ ما الذي تقبله كل خانة من خانات الاستمارة؟</div></div><div class="row conc"><span class="lbl l-conc">أستنتج</span><div class="body"><b>النوع</b> (Data type) يحدّد <span class="k">القيم المقبولة</span> للمعطى، و<span class="k">العمليات الممكنة</span> عليه، و<span class="k">المساحة</span> التي يحتاجها في الذاكرة.</div></div><table class="tbl"><thead><tr><th>النوع</th><th>القراءة</th><th>ما يحتويه</th><th>أمثلة</th></tr></thead>
-        <tbody><tr><th><code dir="ltr">Integer</code></th><td><span class="k">عدد صحيح</span></td><td>أعداد بلا فاصلة</td><td><code dir="ltr">17</code> · <code dir="ltr">-4</code> · <code dir="ltr">0</code></td></tr><tr><th><code dir="ltr">Real</code></th><td><span class="k">عدد حقيقي</span></td><td>أعداد بفاصلة (نقطة)</td><td><code dir="ltr">14.25</code> · <code dir="ltr">3.14</code></td></tr><tr><th><code dir="ltr">Char</code></th><td><span class="k">حرف</span></td><td>رمز واحد بين <code dir="ltr">' '</code></td><td><code dir="ltr">'A'</code> · <code dir="ltr">'?'</code></td></tr><tr><th><code dir="ltr">String</code></th><td><span class="k">سلسلة حرفية</span></td><td>نص بين <code dir="ltr">" "</code></td><td><code dir="ltr">"الجزائر"</code></td></tr><tr><th><code dir="ltr">Boolean</code></th><td><span class="k">منطقي</span></td><td>قيمتان فقط</td><td><code dir="ltr">True</code> · <code dir="ltr">False</code></td></tr></tbody></table><table class="tbl"><thead><tr><th>المعطى</th><th>النوع المناسب</th></tr></thead>
+        <tbody><tr><th><code dir="ltr">Integer</code></th><td><span class="k">عدد صحيح</span></td><td>أعداد بلا فاصلة</td><td><code dir="ltr">17</code> · <code dir="ltr">-4</code> · <code dir="ltr">0</code></td></tr><tr><th><code dir="ltr">Real</code></th><td><span class="k">عدد حقيقي</span></td><td>أعداد بفاصلة (نقطة)</td><td><code dir="ltr">14.25</code> · <code dir="ltr">3.14</code></td></tr><tr><th><code dir="ltr">Char</code></th><td><span class="k">حرف</span></td><td>رمز واحد بين <code dir="ltr">' '</code></td><td><code dir="ltr">'A'</code> · <code dir="ltr">'?'</code></td></tr><tr><th><code dir="ltr">String</code></th><td><span class="k">سلسلة حرفية</span></td><td>نص بين <code dir="ltr">" "</code></td><td><code dir="ltr">"<bdi class="ar" dir="rtl">الجزائر</bdi>"</code></td></tr><tr><th><code dir="ltr">Boolean</code></th><td><span class="k">منطقي</span></td><td>قيمتان فقط</td><td><code dir="ltr">True</code> · <code dir="ltr">False</code></td></tr></tbody></table><table class="tbl"><thead><tr><th>المعطى</th><th>النوع المناسب</th></tr></thead>
         <tbody><tr><th>عدد تلاميذ قسمك</th><td><span class="k">Integer</span></td></tr><tr><th>معدّلك في الفصل الأول</th><td><span class="k">Real</span></td></tr><tr><th>اسم ولايتك</th><td><span class="k">String</span></td></tr><tr><th>هل التلميذ ناجح؟</th><td><span class="k">Boolean</span></td></tr><tr><th>فوج التلميذ: A أو B</th><td><span class="k">Char</span></td></tr><tr><th>رقم هاتف يبدأ بـ 0</th><td><span class="k">String</span></td></tr></tbody></table><div class="note warn"><div class="note-t">⚠ انتبه</div><div>الفاصلة العشرية تُكتب <b>نقطة</b>: <code dir="ltr">14.25</code>. والعدد <code dir="ltr">17</code> يُجمع، أما النص <code dir="ltr">"17"</code> فلا يُجمع.</div></div></div></section><section class="sec"><div class="sec-h"><span class="n">5</span><h2>قواعد تسمية المعرّفات</h2><span class="en" dir="ltr">Identifiers</span></div>
       <div class="sec-b"><div class="row conc"><span class="lbl l-conc">أستنتج</span><div class="body"><b>المعرّف</b> (Identifier): <span class="k">الاسم</span> الذي نعطيه لخوارزمية أو ثابت أو متغير.</div></div><div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card">
             <div class="card-h">1. الحروف المسموحة</div>
@@ -139,7 +140,7 @@
             <div class="card-b"><code dir="ltr">total_price</code> وليس <code dir="ltr">total price</code>.</div></div><div class="card">
             <div class="card-h">4. لا حروف عربية أو بنبرة</div>
             
-            <div class="card-b"><code dir="ltr">cafe</code> وليس <code dir="ltr">café</code>، و<code dir="ltr">total</code> وليس <code dir="ltr">مجموع</code>.</div></div><div class="card">
+            <div class="card-b"><code dir="ltr">cafe</code> وليس <code dir="ltr">café</code>، و<code dir="ltr">total</code> وليس <code dir="ltr"><bdi class="ar" dir="rtl">مجموع</bdi></code>.</div></div><div class="card">
             <div class="card-h">5. ليس كلمة محجوزة</div>
             
             <div class="card-b">لا <code dir="ltr">Var</code> ولا <code dir="ltr">End</code> ولا <code dir="ltr">If</code>.</div></div><div class="card">

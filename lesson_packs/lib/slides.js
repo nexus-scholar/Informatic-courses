@@ -25,7 +25,19 @@ function textRuns(str, o = {}) {
       fontFace: r.code ? 'Consolas' : F,
       rtlMode: o.rtl !== false,
     };
-    if (o.rtl === false) { out.push({ text: r.text, options: { ...options, lang: 'en-US' } }); continue; }
+    if (o.rtl === false) {
+      // code block: Latin in Consolas, Arabic phrases in the deck font (joined letters)
+      // newlines are emitted as explicit breakLine runs (pptxgenjs mis-splits "\n" inside mixed runs)
+      r.text.split('\n').forEach((line, li, lines) => {
+        for (const part of line.split(/([؀-ۿ][؀-ۿً-ٟ ،]*)/)) {
+          if (!part) continue;
+          const ar = /[؀-ۿ]/.test(part);
+          out.push({ text: part, options: { ...options, fontFace: ar ? F : 'Consolas', lang: ar ? 'ar-DZ' : 'en-US' } });
+        }
+        if (li < lines.length - 1) out.push({ text: '', options: { ...options, fontFace: 'Consolas', breakLine: true } });
+      });
+      continue;
+    }
     for (const part of r.text.split(LATIN)) {
       if (part) out.push({ text: part, options: { ...options, lang: LATIN.test(part) && /^[A-Za-z0-9]/.test(part) ? 'en-US' : 'ar-DZ' } });
     }

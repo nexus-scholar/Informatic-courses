@@ -355,7 +355,58 @@ function page({ lines = [], w = 300, tagW = 96 } = {}) {
   return svg(x0 + pw + 4, h, `<rect x="${x0}" y="4" width="${pw}" height="${h - 8}" rx="6" fill="#fff" stroke="${hex(C.line)}" stroke-width="1.5"/>` + body);
 }
 
+// ---------------------------------------------------------------- web: URL anatomy (left to right, like a real address)
+// opts: { parts: [{ text: 'https://', label: 'البروتوكول', tone: 'blue' }, ...] }
+function urlParts({ parts = [] } = {}) {
+  const tones = { teal: [C.tealSoft, C.teal], amber: [C.amberSoft, C.amberDark], blue: [C.blueSoft, C.blue], plum: [C.plumSoft, C.plum], key: [C.keySoft, C.key], green: [C.greenSoft, C.green] };
+  const cw = 8.6; // monospace char width at 15px
+  const widths = parts.map((p) => Math.max(clean(p.text).length * cw + 18, 86));
+  const w = widths.reduce((a, b) => a + b, 0) + 12, h = 104;
+  let x = 6, body = '';
+  parts.forEach((p, i) => {
+    const [fill, stroke] = tones[p.tone || ['blue', 'teal', 'amber', 'plum', 'green', 'key'][i % 6]];
+    const bw = widths[i];
+    body += `<rect x="${x}" y="10" width="${bw - 4}" height="38" rx="7" fill="${hex(fill)}" stroke="${hex(stroke)}" stroke-width="2"/>`;
+    body += `<text x="${x + (bw - 4) / 2}" y="29" font-size="15" font-weight="700" fill="${hex(stroke)}" text-anchor="middle" dominant-baseline="central" font-family="Consolas, monospace" direction="ltr">${esc(clean(p.text))}</text>`;
+    body += `<path d="M${x + 6},56 V62 H${x + bw - 10} V56" fill="none" stroke="${hex(stroke)}" stroke-width="1.6"/>`;
+    body += label(x + (bw - 4) / 2, 80, p.label, { size: 12.5, color: stroke });
+    x += bw;
+  });
+  return svg(w, h, body);
+}
+
+// ---------------------------------------------------------------- web: browser window showing a rendered page
+// opts: { url, tab, lines: [{ s: 'h1'|'h2'|'p'|'link'|'li'|'oli'|'img'|'btn'|'table', text }], ltr, w }
+function browser({ url = 'https://', tab = 'صفحتي', lines = [], ltr = false, w = 420 } = {}) {
+  const pad = 16, x0 = 8, top = 74;
+  let y = top + 12, body = '';
+  const ax = ltr ? x0 + pad : w - x0 - pad, anchor = 'start';
+  let n = 0;
+  lines.forEach((ln) => {
+    const t = clean(ln.text);
+    if (ln.s === 'h1') { body += label(ax, y + 12, t, { size: 20, color: C.ink, anchor, weight: 800, ltr }); y += 34; }
+    else if (ln.s === 'h2') { body += label(ax, y + 10, t, { size: 15.5, color: C.teal, anchor, weight: 800, ltr }); y += 28; }
+    else if (ln.s === 'link') { body += label(ax, y + 9, t, { size: 13, color: '1A4FC4', anchor, weight: 600, ltr }); const tw = t.length * 6.6; body += `<line x1="${ltr ? ax : ax - tw}" y1="${y + 18}" x2="${ltr ? ax + tw : ax}" y2="${y + 18}" stroke="#1A4FC4" stroke-width="1.2"/>`; y += 24; }
+    else if (ln.s === 'li' || ln.s === 'oli') { n = ln.s === 'oli' ? n + 1 : 0; const bx = ltr ? ax + 6 : ax - 6; body += ln.s === 'li' ? `<circle cx="${bx}" cy="${y + 9}" r="3" fill="${hex(C.text)}"/>` : label(bx, y + 9, `${n}.`, { size: 12.5, color: C.text, ltr: true }); body += label(ltr ? ax + 18 : ax - 18, y + 9, t, { size: 12.5, color: C.text, anchor, weight: 500, ltr }); y += 22; }
+    else if (ln.s === 'img') { const iw = 150, ih = 82, ix = ltr ? ax : ax - iw; body += `<rect x="${ix}" y="${y + 2}" width="${iw}" height="${ih}" rx="6" fill="${hex(C.blueSoft)}" stroke="${hex(C.blue)}"/><path d="M${ix + 14},${y + ih - 10} l34,-34 l22,22 l14,-12 l30,24 z" fill="${hex(C.teal)}" opacity=".75"/><circle cx="${ix + iw - 28}" cy="${y + 22}" r="9" fill="${hex(C.amber)}"/>${t ? label(ix + iw / 2, y + ih + 12, t, { size: 10.5, color: C.muted, weight: 500 }) : ''}`; y += ih + (t ? 26 : 12); }
+    else if (ln.s === 'btn') { const bw = Math.max(80, t.length * 8 + 24), bx = ltr ? ax : ax - bw; body += `<rect x="${bx}" y="${y + 2}" width="${bw}" height="26" rx="6" fill="${hex(C.teal)}"/>` + label(bx + bw / 2, y + 15, t, { size: 12.5, color: C.white }); y += 34; }
+    else if (ln.s === 'table') { const rows = t.split('|').map((r) => r.split(',')); const cw = Math.min(110, (w - 2 * x0 - 2 * pad) / rows[0].length); const tw = cw * rows[0].length, tx = ltr ? ax : ax - tw; rows.forEach((r, ri) => { r.forEach((c, ci) => { const cx = ltr ? tx + ci * cw : tx + tw - (ci + 1) * cw; body += `<rect x="${cx}" y="${y}" width="${cw}" height="24" fill="${ri ? '#fff' : hex(C.tealSoft)}" stroke="${hex(C.line)}"/>` + label(cx + cw / 2, y + 12, c.trim(), { size: 11.5, color: ri ? C.text : C.teal, weight: ri ? 500 : 800 }); }); y += 24; }); y += 10; }
+    else { body += label(ax, y + 9, t, { size: 12.5, color: C.muted, anchor, weight: 500, ltr }); y += 22; }
+  });
+  const h = y + 14;
+  const frame = `<rect x="${x0}" y="6" width="${w - 2 * x0}" height="${h - 10}" rx="10" fill="#fff" stroke="${hex(C.ink)}" stroke-width="2"/>
+    <path d="M${x0},${top - 2} H${w - x0}" stroke="${hex(C.line)}" stroke-width="1.5"/>
+    <rect x="${x0 + 1}" y="7" width="${w - 2 * x0 - 2}" height="${top - 10}" rx="9" fill="${hex(C.sand)}"/>
+    <circle cx="${x0 + 16}" cy="20" r="5" fill="#E5534B"/><circle cx="${x0 + 32}" cy="20" r="5" fill="#E9B43A"/><circle cx="${x0 + 48}" cy="20" r="5" fill="#3FB950"/>
+    <rect x="${x0 + 64}" y="10" width="150" height="22" rx="6" fill="#fff" stroke="${hex(C.line)}"/>${label(x0 + 139, 21, tab, { size: 11, color: C.ink })}
+    <rect x="${x0 + 10}" y="38" width="${w - 2 * x0 - 20}" height="26" rx="13" fill="#fff" stroke="${hex(C.line)}"/>
+    <text x="${x0 + 22}" y="51" font-size="12.5" font-weight="600" fill="${hex(C.text)}" dominant-baseline="central" font-family="Consolas, monospace" direction="ltr">🔒 ${esc(clean(url))}</text>`;
+  return svg(w, h, frame + body);
+}
+
 const registry = {
+  url: (o) => urlParts(o),
+  browser: (o) => browser(o),
   star: (o) => star(o),
   'star-ip': (o) => star({ ...o, ips: true }),
   bus: () => bus(),
