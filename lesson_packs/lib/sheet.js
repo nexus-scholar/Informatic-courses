@@ -2,7 +2,7 @@ const fonts = require('./fonts');
 const fs = require('fs');
 // Teacher (complete) and student (fill-in) lesson sheets as printable HTML -> PDF.
 const cfg = require('../config');
-const { parse } = require('./markup');
+const { parse, splitDir } = require('./markup');
 const diagrams = require('./diagrams');
 const C = cfg.colors;
 
@@ -11,10 +11,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function inline(str) {
   return parse(str)
     .map((r) => {
-      const t = esc(r.text);
+      if (r.code) return `<code dir="ltr">${isolateArabic(esc(r.text))}</code>`;
+      // keep every Latin/number expression in reading order inside the Arabic sentence
+      const t = splitDir(r.text).map((c) => (c.ltr ? `<span class="ltr" dir="ltr">${esc(c.text)}</span>` : esc(c.text))).join('');
       if (r.key) return `<span class="k">${t}</span>`;
       if (r.bold) return `<b>${t}</b>`;
-      if (r.code) return `<code dir="ltr">${isolateArabic(t)}</code>`;
       return t;
     })
     .join('');
@@ -72,7 +73,7 @@ function block(b) {
         .join('')}</div></div>`;
     case 'diagram':
       if (b.draw && MODE === 'student') return `<figure class="fig draw"><div class="drawbox"></div>${b.caption ? `<figcaption>✎ ${inline(b.caption)}</figcaption>` : ''}</figure>`;
-      return `<figure class="fig">${diagrams.render(b.name, b.opts)}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="fig"${b.w ? ` style="max-width:${b.w}%;margin-inline:auto"` : ''}>${diagrams.render(b.name, b.opts)}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
     case 'answer':
       return `<div class="qa"><div class="q">${inline(b.q)}</div><div class="a">${inline('[[' + b.a + ']]')}</div></div>`;
     case 'split':
@@ -175,7 +176,9 @@ function css(mode) {
   .fig svg { max-width: 100%; height: auto; }
   .drawbox { height: 52mm; border: 1.5px dashed #${C.line}; border-radius: 12px; background: #fff; }
   .fig figcaption { font-size: 8.5pt; color: #${C.muted}; }
-  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: center; }
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
+  .ltr { unicode-bidi: isolate; direction: ltr; }
+  .tail { break-inside: avoid; } /* the footer never lands alone on a last page */
 
   .qa { margin: 6px 0; }
   .qa .q { font-weight: 700; color: #${C.ink}; }
@@ -230,8 +233,9 @@ function html(L, mode, fontCss = fonts.inlineCss()) {
     <div class="panel sit"><h3>💡 الوضعية الانطلاقية</h3>${inline(L.situation)}${L.question ? `<div><b>${inline(L.question)}</b></div>` : ''}</div>
     <div class="panel obj"><h3>🎯 الأهداف</h3><div>في نهاية الحصة أكون قادرًا على أن:</div><ul>${L.objectives.map((o) => `<li>${inline(o)}</li>`).join('')}</ul></div>
   </div>
-  ${sections}${summary}${assess}${gloss}
-  <div class="foot"><span>${esc(cfg.school)} — مادة ${esc(cfg.subject)} — ${esc(cfg.year)}</span><span>${mode === 'student' ? '✎ أملأ الفراغات خلال الدرس' : '✎ نسخة الأستاذ: الكلمات الملوّنة هي ما يُحفظ'}</span></div>
+  ${sections}${summary}${assess}
+  <div class="tail">${gloss}
+  <div class="foot"><span>${esc(cfg.school)} — مادة ${esc(cfg.subject)} — ${esc(cfg.year)}</span><span>${mode === 'student' ? '✎ أملأ الفراغات خلال الدرس' : '✎ نسخة الأستاذ: الكلمات الملوّنة هي ما يُحفظ'}</span></div></div>
   <script>window.addEventListener('load',()=>{const W=document.body.clientWidth||718;document.querySelectorAll('.sec').forEach(s=>{if(s.offsetHeight*718/W<430)s.classList.add('keep')})})</script>
   </body></html>`;
 }

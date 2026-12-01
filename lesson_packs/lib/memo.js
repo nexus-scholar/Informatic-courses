@@ -2,7 +2,7 @@
 const fs = require('fs');
 const d = require('docx');
 const cfg = require('../config');
-const { parse } = require('./markup');
+const { parse, splitDir } = require('./markup');
 const C = cfg.colors;
 const F = cfg.fonts.office;
 
@@ -17,17 +17,19 @@ function runs(str, base = {}) {
       return new d.TextRun({ text: r.text, font: { ascii: 'Consolas', hAnsi: 'Consolas', cs: F }, size: size - 2, sizeComplexScript: size - 2, color: base.color || C.text });
     }
     const bold = base.bold || r.bold || r.key;
-    return new d.TextRun({
-      text: r.text,
+    // Latin/number expressions become their own left-to-right runs (LRE…PDF) so Word keeps
+    // "avg ≥ 10" or "Read(x)" in reading order inside the Arabic sentence.
+    return splitDir(r.text).filter((c) => c.text).map((c) => new d.TextRun({
+      text: c.ltr ? '‪' + c.text + '‬' : c.text,
       font,
       size,
       sizeComplexScript: size,
       bold,
       boldComplexScript: bold,
-      rightToLeft: true,
+      rightToLeft: !c.ltr,
       color: r.key && !base.noKey ? C.key : base.color || C.text,
-    });
-  });
+    }));
+  }).flat();
 }
 
 function para(str, o = {}) {
@@ -95,7 +97,17 @@ function build(L) {
     visuallyRightToLeft: true,
     rows: [
       ...techRows.map((r) => new d.TableRow({ children: r.flatMap(([a, b], i) => pair(a, b, W[i * 2], W[i * 2 + 1])) })),
-      new d.TableRow({ children: [cell(para('الكفاءة الختامية', { bold: true, color: C.ink, size: 18 }), W[0], { fill: C.tealSoft }), cell(para(L.competency, { size: 18 }), CONTENT_W - W[0], { span: 5 })] }),
+      // wording of the official progression: target competency + how its mastery is evaluated
+      new d.TableRow({
+        children: L.unitEval
+          ? [
+              cell(para('الكفاءة المستهدفة', { bold: true, color: C.ink, size: 18 }), W[0], { fill: C.tealSoft }),
+              cell(para(L.competency, { size: 18 }), W[1] + W[2] + W[3], { span: 3 }),
+              cell(para('تقييم مدى التحكم في الكفاءة', { bold: true, color: C.ink, size: 17 }), W[4], { fill: C.tealSoft }),
+              cell(para(L.unitEval, { size: 18 }), W[5]),
+            ]
+          : [cell(para('الكفاءة المستهدفة', { bold: true, color: C.ink, size: 18 }), W[0], { fill: C.tealSoft }), cell(para(L.competency, { size: 18 }), CONTENT_W - W[0], { span: 5 })],
+      }),
       new d.TableRow({ children: [cell(para('أهداف الحصة', { bold: true, color: C.ink, size: 18 }), W[0], { fill: C.tealSoft }), cell(list(L.objectives, { size: 18 }), CONTENT_W - W[0], { span: 5 })] }),
       new d.TableRow({
         children: [

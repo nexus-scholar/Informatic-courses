@@ -2,7 +2,7 @@
 // Students copy the coloured key words onto their fill-in sheet.
 const PptxGenJS = require('pptxgenjs');
 const cfg = require('../config');
-const { parse, plain } = require('./markup');
+const { parse, plain, splitDir } = require('./markup');
 const C = cfg.colors;
 const F = cfg.fonts.deck;
 
@@ -13,9 +13,11 @@ const TOP = 1.4, BOTTOM = 6.9;
 const BODY = 21, NOTE = 19, SMALL = 17; // projection sizes: students copy from the screen
 
 // ---------- text helpers ----------
-// Arabic text is tagged ar-DZ (correct bidi for brackets and punctuation); Latin words and
-// numbers are split into their own en-US runs so PowerPoint keeps Western digits (16, RJ45).
-const LATIN = /([A-Za-z0-9][A-Za-z0-9.\-_:\\/+=<>]*(?: +[A-Za-z0-9.][A-Za-z0-9.\-_:\\/+=<>]*)*)/;
+// Arabic text is tagged ar-DZ (correct bidi for brackets and punctuation). Every Latin/number
+// expression ("x = -b / a", "Read(x)", "RJ45") goes into ONE en-US run wrapped in LRE…PDF marks:
+// PowerPoint orders neutral characters by the run's language, so splitting an expression into
+// several runs flips it ("2 * x ← y"). en-US also keeps Western digits.
+const LRE = String.fromCharCode(0x202a), PDF = String.fromCharCode(0x202c);
 function textRuns(str, o = {}) {
   const out = [];
   for (const r of parse(str)) {
@@ -38,8 +40,15 @@ function textRuns(str, o = {}) {
       });
       continue;
     }
-    for (const part of r.text.split(LATIN)) {
-      if (part) out.push({ text: part, options: { ...options, lang: LATIN.test(part) && /^[A-Za-z0-9]/.test(part) ? 'en-US' : 'ar-DZ' } });
+    if (r.code && !/[؀-ۿ]/.test(r.text)) {
+      out.push({ text: LRE + r.text + PDF, options: { ...options, lang: 'en-US' } });
+      continue;
+    }
+    for (const part of splitDir(r.text)) {
+      if (!part.text) continue;
+      // Arabic inside inline code (e.g. "ناجح") uses the deck font so its letters join
+      const face = r.code && !part.ltr ? F : options.fontFace;
+      out.push({ text: part.ltr ? LRE + part.text + PDF : part.text, options: { ...options, fontFace: face, lang: part.ltr ? 'en-US' : 'ar-DZ' } });
     }
   }
   return out.length ? out : [{ text: '', options: {} }];
@@ -85,15 +94,23 @@ function pill(slide, label, x, y, w, fill, color = C.white) {
 
 // ---------- block measuring + drawing ----------
 const LABEL_W = 1.35;
-const BODY_W = CW - LABEL_W - 0.2;
+// Current drawing region (x, width). Blocks normally use the full content width; a "split"
+// block draws its text column and its diagram side by side by narrowing the region.
+let RX = MX, RW = CW;
+const bodyW = () => RW - LABEL_W - 0.2;
+function inRegion(x, w, fn) {
+  const px = RX, pw = RW;
+  RX = x; RW = w;
+  try { return fn(); } finally { RX = px; RW = pw; }
+}
 
 // Column widths (right-to-left order), font size and row heights of a table block.
 function tableGeom(b) {
   const cols = (b.head || b.rows[0]).length;
   const pt = b.big ? BODY : 18;
-  let colW = Array(cols).fill(CW / cols);
-  if (b.rowHead !== false && cols === 2) colW = [CW * 0.27, CW * 0.73];
-  else if (b.rowHead !== false && cols > 2) { const first = CW * 0.22; colW = [first, ...Array(cols - 1).fill((CW - first) / (cols - 1))]; }
+  let colW = Array(cols).fill(RW / cols);
+  if (b.rowHead !== false && cols === 2) colW = [RW * 0.27, RW * 0.73];
+  else if (b.rowHead !== false && cols > 2) { const first = RW * 0.22; colW = [first, ...Array(cols - 1).fill((RW - first) / (cols - 1))]; }
   const rowH = b.rows.map((r) => Math.max(b.big ? 0.75 : 0.5, ...r.map((c, i) => estH(c, colW[i] - 0.25, pt, 1.25))));
   return { colW, pt, rowH };
 }
@@ -102,18 +119,35 @@ function tableGeom(b) {
 function diagramH(b, raster) {
   const img = raster(b.name, b.opts);
   const maxH = b.slideH || (img.ratio < 1.3 ? 4.9 : 3.4);
-  return Math.min(maxH, CW / img.ratio);
+  return Math.min(maxH, RW / img.ratio);
+}
+
+// A split block with one column holding a single diagram: returns both column geometries.
+function isSideBySide(b) {
+  return b.type === 'split' && b.blocks.length === 2 && b.blocks.some((c) => c.length === 1 && c[0].type === 'diagram');
+}
+function splitGeom(b, raster) {
+  const di = b.blocks.findIndex((c) => c.length === 1 && c[0].type === 'diagram');
+  const diagram = b.blocks[di][0], text = b.blocks[1 - di];
+  const img = raster(diagram.name, diagram.opts);
+  const maxH = BOTTOM - TOP - 0.1;
+  const dw = Math.min(RW * 0.44, Math.max(3.2, maxH * img.ratio));
+  const diagH = Math.min(maxH, dw / img.ratio) + (diagram.caption ? 0.42 : 0);
+  const tw = RW - dw - 0.35;
+  const tx = RX + dw + 0.35, dx = RX; // text on the right (read first), diagram on the left
+  const textH = inRegion(tx, tw, () => text.reduce((a, t) => a + measure(t, raster) + (t.type === 'sub' ? 0.02 : 0.18), 0));
+  return { diagram, text, dw, dx, tw, tx, diagH, textH };
 }
 
 function measure(b, raster) {
   switch (b.type) {
     case 'sub': return 0.55;
-    case 'p': return estH(b.text, CW, BODY);
-    case 'activity': case 'practice': return Math.max(0.55, estH(b.text, BODY_W - 0.2, BODY));
-    case 'conclude': return Math.max(0.55, b.items ? b.items.reduce((a, t) => a + estH(t, BODY_W - 0.5, BODY) - 0.1, 0.2) : estH(b.text, BODY_W, BODY));
-    case 'note': return 0.5 + (b.items ? b.items.reduce((a, t) => a + estH(t, CW - 0.6, NOTE) - 0.1, 0.1) : estH(b.text, CW - 0.4, NOTE));
+    case 'p': return estH(b.text, RW, BODY);
+    case 'activity': case 'practice': return Math.max(0.55, estH(b.text, bodyW() - 0.2, BODY));
+    case 'conclude': return Math.max(0.55, b.items ? b.items.reduce((a, t) => a + estH(t, bodyW() - 0.5, BODY) - 0.1, 0.2) : estH(b.text, bodyW(), BODY));
+    case 'note': return 0.5 + (b.items ? b.items.reduce((a, t) => a + estH(t, RW - 0.6, NOTE) - 0.1, 0.1) : estH(b.text, RW - 0.4, NOTE));
     case 'code': return String(b.text).split('\n').length * 0.33 + 0.3;
-    case 'answer': return estH(b.q, CW, BODY) + estH(b.a, CW - 0.4, BODY);
+    case 'answer': return estH(b.q, RW, BODY) + estH(b.a, RW - 0.4, BODY);
     case 'table': {
       const { rowH } = tableGeom(b);
       return rowH.reduce((a, h) => a + h, 0) + (b.head ? 0.5 : 0) + 0.05;
@@ -121,16 +155,20 @@ function measure(b, raster) {
     case 'cards': {
       const cols = b.cols || b.items.length;
       const rows = Math.ceil(b.items.length / cols);
-      const cw = (CW - (cols - 1) * 0.25) / cols;
+      const cw = (RW - (cols - 1) * 0.25) / cols;
       const one = Math.max(...b.items.map((c) => 0.5 + (c.diagram ? 1.45 : 0) + estH(c.text || '', cw - 0.2, SMALL)));
       return rows * one + (rows - 1) * 0.2;
     }
     case 'steps': {
-      const perRow = 4;
+      const perRow = RW < 8 ? 2 : 4;
       const rows = Math.ceil(b.items.length / perRow);
       return (b.title ? 0.45 : 0) + rows * 0.95;
     }
     case 'diagram': return diagramH(b, raster) + (b.caption ? 0.42 : 0);
+    case 'split': {
+      const g = splitGeom(b, raster);
+      return Math.max(g.textH, g.diagH);
+    }
     default: return 0.6;
   }
 }
@@ -138,10 +176,10 @@ function measure(b, raster) {
 function draw(slide, b, y, raster) {
   switch (b.type) {
     case 'sub':
-      addRtlText(slide, b.text, MX, y, CW, 0.5, { size: 20, bold: true, color: C.teal, margin: [0, 4, 0, 4] });
+      addRtlText(slide, b.text, RX, y, RW, 0.5, { size: 20, bold: true, color: C.teal, margin: [0, 4, 0, 4] });
       return;
     case 'p':
-      addRtlText(slide, b.text, MX, y, CW, measure(b), { size: BODY });
+      addRtlText(slide, b.text, RX, y, RW, measure(b), { size: BODY, bold: b.bold, color: b.bold ? C.ink : undefined });
       return;
     case 'activity': case 'practice': case 'conclude': {
       const h = measure(b);
@@ -150,8 +188,8 @@ function draw(slide, b, y, raster) {
         practice: ['أتدرّب', C.plum, C.white, C.plumSoft],
         conclude: [b.label || 'أستنتج', C.teal, C.white, null],
       }[b.type];
-      pill(slide, spec[0], SW - MX - LABEL_W, y + 0.04, LABEL_W, spec[1], spec[2]);
-      const x = MX, w = BODY_W;
+      pill(slide, spec[0], RX + RW - LABEL_W, y + 0.04, LABEL_W, spec[1], spec[2]);
+      const x = RX, w = bodyW();
       if (b.items) {
         slide.addText(bulletsRuns(b.items, { color: C.text }), { x, y, w, h, fontFace: F, fontSize: BODY, align: 'right', valign: 'top', rtlMode: true, margin: [4, 8, 4, 8], isTextBox: true, paraSpaceAfter: 4 });
       } else {
@@ -161,21 +199,21 @@ function draw(slide, b, y, raster) {
     }
     case 'note': {
       const h = measure(b);
-      slide.addShape('roundRect', { x: MX, y, w: CW, h, rectRadius: 0.1, fill: { color: b.tone === 'warn' ? C.keySoft : C.tealSoft }, line: { color: b.tone === 'warn' ? C.keySoft : C.tealSoft } });
-      addRtlText(slide, (b.tone === 'warn' ? '⚠ ' : '💡 ') + (b.title || ''), MX + 0.1, y + 0.05, CW - 0.2, 0.42, { size: 19, bold: true, color: C.ink });
-      if (b.items) slide.addText(bulletsRuns(b.items), { x: MX + 0.2, y: y + 0.45, w: CW - 0.4, h: h - 0.5, fontFace: F, fontSize: NOTE, align: 'right', valign: 'top', rtlMode: true, margin: [2, 8, 2, 8], isTextBox: true, paraSpaceAfter: 3 });
-      else addRtlText(slide, b.text, MX + 0.2, y + 0.45, CW - 0.4, h - 0.5, { size: NOTE });
+      slide.addShape('roundRect', { x: RX, y, w: RW, h, rectRadius: 0.1, fill: { color: b.tone === 'warn' ? C.keySoft : C.tealSoft }, line: { color: b.tone === 'warn' ? C.keySoft : C.tealSoft } });
+      addRtlText(slide, (b.tone === 'warn' ? '⚠ ' : '💡 ') + (b.title || ''), RX + 0.1, y + 0.05, RW - 0.2, 0.42, { size: 19, bold: true, color: C.ink });
+      if (b.items) slide.addText(bulletsRuns(b.items), { x: RX + 0.2, y: y + 0.45, w: RW - 0.4, h: h - 0.5, fontFace: F, fontSize: NOTE, align: 'right', valign: 'top', rtlMode: true, margin: [2, 8, 2, 8], isTextBox: true, paraSpaceAfter: 3 });
+      else addRtlText(slide, b.text, RX + 0.2, y + 0.45, RW - 0.4, h - 0.5, { size: NOTE });
       return;
     }
     case 'code': {
       const h = measure(b);
-      slide.addText(textRuns(b.text, { color: 'E8F1EF', keyColor: 'FFB4A8', rtl: false }), { x: MX + 1.5, y, w: CW - 3, h, fontFace: 'Consolas', fontSize: NOTE, color: 'E8F1EF', fill: { color: C.ink }, align: 'left', valign: 'middle', margin: [6, 12, 6, 12], isTextBox: true, shape: 'roundRect', rectRadius: 0.08 });
+      slide.addText(textRuns(b.text, { color: 'E8F1EF', keyColor: 'FFB4A8', rtl: false }), { x: RX + Math.min(1.5, RW * 0.08), y, w: RW - 2 * Math.min(1.5, RW * 0.08), h, fontFace: 'Consolas', fontSize: NOTE, color: 'E8F1EF', fill: { color: C.ink }, align: 'left', valign: 'middle', margin: [6, 12, 6, 12], isTextBox: true, shape: 'roundRect', rectRadius: 0.08 });
       return;
     }
     case 'answer': {
-      const qh = estH(b.q, CW, BODY);
-      addRtlText(slide, b.q, MX, y, CW, qh, { size: BODY, bold: true, color: C.ink });
-      addRtlText(slide, '[[' + b.a + ']]', MX + 0.2, y + qh, CW - 0.2, measure(b) - qh, { size: BODY });
+      const qh = estH(b.q, RW, BODY);
+      addRtlText(slide, b.q, RX, y, RW, qh, { size: BODY, bold: true, color: C.ink });
+      addRtlText(slide, '[[' + b.a + ']]', RX + 0.2, y + qh, RW - 0.2, measure(b) - qh, { size: BODY });
       return;
     }
     case 'table': {
@@ -184,17 +222,17 @@ function draw(slide, b, y, raster) {
       const rows = [];
       if (b.head) rows.push([...b.head].reverse().map((h) => cellOpts(h, { fill: C.teal, color: C.white, bold: true, boldColor: C.white })));
       for (const r of b.rows) rows.push([...r].reverse().map((c, i) => cellOpts(c, i === r.length - 1 && b.rowHead !== false ? { fill: C.tealSoft, bold: true } : {})));
-      slide.addTable(rows, { x: MX, y, w: CW, colW: [...colW].reverse(), rowH: b.head ? [0.5, ...rowH] : rowH, border: { type: 'solid', pt: 1.25, color: C.line }, autoPage: false });
+      slide.addTable(rows, { x: RX, y, w: RW, colW: [...colW].reverse(), rowH: b.head ? [0.5, ...rowH] : rowH, border: { type: 'solid', pt: 1.25, color: C.line }, autoPage: false });
       return;
     }
     case 'cards': {
       const cols = b.cols || b.items.length;
-      const cw = (CW - (cols - 1) * 0.25) / cols;
+      const cw = (RW - (cols - 1) * 0.25) / cols;
       const rows = Math.ceil(b.items.length / cols);
       const ch = (measure(b) - (rows - 1) * 0.2) / rows;
       b.items.forEach((c, i) => {
         const r = Math.floor(i / cols), k = i % cols;
-        const x = SW - MX - (k + 1) * cw - k * 0.25; // right-to-left placement
+        const x = RX + RW - (k + 1) * cw - k * 0.25; // right-to-left placement
         const yy = y + r * (ch + 0.2);
         slide.addShape('roundRect', { x, y: yy, w: cw, h: ch, rectRadius: 0.1, fill: { color: C.white }, line: { color: C.line, width: 1.75 }, shadow: { type: 'outer', color: '000000', opacity: 0.12, blur: 4, offset: 1.5, angle: 90 } });
         addRtlText(slide, c.title, x + 0.05, yy + 0.05, cw - 0.1, 0.42, { size: 19, bold: true, color: C.ink });
@@ -212,11 +250,11 @@ function draw(slide, b, y, raster) {
     }
     case 'steps': {
       let yy = y;
-      if (b.title) { addRtlText(slide, '▸ ' + b.title, MX, yy, CW, 0.42, { size: 17, bold: true, color: C.amberDark }); yy += 0.45; }
-      const perRow = 4, gap = 0.45, w = (CW - (perRow - 1) * gap) / perRow, h = 0.85;
+      if (b.title) { addRtlText(slide, '▸ ' + b.title, RX, yy, RW, 0.42, { size: 17, bold: true, color: C.amberDark }); yy += 0.45; }
+      const perRow = RW < 8 ? 2 : 4, gap = 0.45, w = (RW - (perRow - 1) * gap) / perRow, h = 0.85;
       b.items.forEach((s, i) => {
         const r = Math.floor(i / perRow), k = i % perRow;
-        const x = SW - MX - (k + 1) * w - k * gap;
+        const x = RX + RW - (k + 1) * w - k * gap;
         const cy = yy + r * 0.95;
         slide.addShape('roundRect', { x, y: cy, w, h, rectRadius: 0.08, fill: { color: s[2] ? C.amberSoft : C.white }, line: { color: s[2] ? C.amber : C.line, width: 1.75, dashType: s[2] ? 'dash' : 'solid' } });
         slide.addText(s[0], { x, y: cy + 0.05, w, h: 0.38, fontFace: F, fontSize: s[0].length > 22 ? 13 : 16, fit: 'shrink', bold: true, color: C.ink, align: 'center', margin: 0, isTextBox: true });
@@ -229,8 +267,15 @@ function draw(slide, b, y, raster) {
     case 'diagram': {
       const img = raster(b.name, b.opts);
       const ih = diagramH(b, raster), iw = ih * img.ratio;
-      slide.addImage({ data: img.data, x: (SW - iw) / 2, y, w: iw, h: ih });
-      if (b.caption) addRtlText(slide, b.caption, MX, y + ih + 0.05, CW, 0.38, { size: 15, color: C.muted, align: 'center' });
+      slide.addImage({ data: img.data, x: RX + (RW - iw) / 2, y, w: iw, h: ih });
+      if (b.caption) addRtlText(slide, b.caption, RX, y + ih + 0.05, RW, 0.38, { size: 15, color: C.muted, align: 'center' });
+      return;
+    }
+    case 'split': {
+      const g = splitGeom(b, raster);
+      let yy = y;
+      inRegion(g.tx, g.tw, () => g.text.forEach((t) => { draw(slide, t, yy, raster); yy += measure(t, raster) + (t.type === 'sub' ? 0.02 : 0.18); }));
+      inRegion(g.dx, g.dw, () => draw(slide, { ...g.diagram, slideH: g.diagH - (g.diagram.caption ? 0.42 : 0) }, y, raster));
       return;
     }
     default:
@@ -252,8 +297,12 @@ function frame(pres, L, secTitle, secN) {
   return s;
 }
 
-function flatten(blocks) {
-  return blocks.flatMap((b) => (b.type === 'split' ? b.blocks.flat() : [b]));
+function flatten(blocks, raster) {
+  return blocks.flatMap((b) => {
+    if (b.type !== 'split') return [b];
+    if (isSideBySide(b) && splitGeom(b, raster).textH <= BOTTOM - TOP) return [b];
+    return b.blocks.flat();
+  });
 }
 
 async function renderPptx(L, outFile, raster) {
@@ -313,14 +362,14 @@ async function renderPptx(L, outFile, raster) {
       y += h + (lonely ? 0.02 : 0.22);
     });
   };
-  for (const sec of L.sections) place(sec, sec.title, sec.n, flatten(sec.blocks));
+  for (const sec of L.sections) place(sec, sec.title, sec.n, flatten(sec.blocks, raster));
 
   if (L.summary) {
     place(null, L.summary.title, '★', [{ type: 'table', rows: L.summary.rows, big: true }]);
   }
   if (L.assessment) {
     // questions first (students answer on their sheet), then the correction slide
-    const qs = L.assessment.items.map((b) => (b.type === 'answer' ? { type: 'p', text: '**' + b.q + '**' } : b));
+    const qs = L.assessment.items.map((b) => (b.type === 'answer' ? { type: 'p', text: b.q, bold: true } : b));
     place(null, L.assessment.title || 'تقويم', '✍', qs);
     place(null, 'التصحيح', '✔', L.assessment.items.filter((b) => b.type === 'answer'));
   }

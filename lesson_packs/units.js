@@ -1,137 +1,153 @@
 // Unit-level metadata shared by all sessions of a unit.
-// track: common = both streams, sci = جذع مشترك علوم وتكنولوجيا, lit = جذع مشترك آداب
-// sessions = number of weeks (each week = one theory session + one practical session).
-// code (optional) = label shown instead of the unit number (e.g. a pack covering two units).
+//
+// Reference: official التدرجات السنوية (معلوماتية، 1AS جذع مشترك آداب، سبتمبر 2022), archived in
+// archive/legacy-reference/sources/التدرج_السنوي_2022_آداب.pdf. For the office and web domains the
+// unit names, hours, target competency (competency) and end-of-unit evaluation (unitEval) below use
+// its wording. The programming units (15–17) belong to the sciences stream only.
+//
+// track: common = both streams, sci = جذع مشترك علوم وتكنولوجيا
+// sessions = number of weeks (each week = one theory session + one practical session, 2 h).
+// The numeric key is only an ordering/file prefix; the progression does not number units.
 module.exports = {
+  // ------------------------------------------------------------------ بيئة التعامل مع الحاسوب
   6: {
     unit: 6,
     title: 'الشبكة المحلية',
     titleEn: 'Local Area Network (LAN)',
     domainNo: 1,
-    domain: 'التعامل مع بيئة الحاسوب',
+    domain: 'بيئة التعامل مع الحاسوب',
     track: 'common',
-    folder: '0-مشترك/06-الشبكة_المحلية',
-    sessions: 2,
-    competency: 'أن يتمكّن المتعلّم في نهاية الوحدة من إعداد شبكة محلية بطوبولوجيا النجمة في Windows 11، واستغلال مواردها المشتركة (مجلدات، طابعة) بطريقة آمنة.',
+    folder: '1-بيئة_التعامل_مع_الحاسوب/06-الشبكة_المحلية',
+    sessions: 2, // 4 h
+    competency: 'يتمكن من إعداد شبكة محلية واستغلالها.',
+    unitEval: 'إعداد 3 شبكات بأسماء مجموعات مختلفة وملاحظة الفرق.',
   },
 
-  // ------------------------------------------------------------------ web technologies (both streams)
-  18: {
-    unit: 18,
-    title: 'المتصفح والبحث في الويب',
-    titleEn: 'Web Browser & Web Search',
-    domainNo: 5,
-    domain: 'تقنيات الويب',
-    track: 'common',
-    folder: '0-مشترك/18-المتصفح',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من استعمال متصفح حديث للبحث عن المعلومة وتقييم مصداقيتها وحفظها وتنظيمها، مع حماية خصوصيته أثناء التصفح.',
-  },
-  19: {
-    unit: 19,
-    code: '19–20',
-    title: 'البريد الإلكتروني وشبكات التواصل الاجتماعي',
-    titleEn: 'E-mail & Social Networks',
-    domainNo: 5,
-    domain: 'تقنيات الويب',
-    track: 'common',
-    folder: '0-مشترك/19-20-البريد_وشبكات_التواصل',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنشاء بريد إلكتروني واستعماله (إرسال، رد، مرفقات) بطريقة لائقة وآمنة، واستعمال شبكات التواصل الاجتماعي استعمالًا مسؤولًا يحمي هويته الرقمية.',
-  },
-  21: {
-    unit: 21,
-    title: 'إنشاء صفحة ويب بلغة HTML',
-    titleEn: 'Building a Web Page with HTML',
-    domainNo: 5,
-    domain: 'تقنيات الويب',
-    track: 'common',
-    folder: '0-مشترك/21-صفحة_ويب_HTML',
-    sessions: 3,
-    competency: 'أن يتمكّن المتعلّم من إنشاء صفحة ويب بلغة HTML5 تتضمن عناوين ونصوصًا منسّقة وقوائم وروابط وصورًا وجدولًا، مع لمسة أولى من CSS، وعرضها في المتصفح.',
-  },
-
-  // ------------------------------------------------------------------ literary stream (جذع مشترك آداب)
+  // ------------------------------------------------------------------ المكتبية
   7: {
     unit: 7,
-    title: 'الأنماط في Word',
-    titleEn: 'Styles in Microsoft Word',
+    title: 'معالج النصوص 1',
+    titleEn: 'Word Processing 1',
     domainNo: 2,
     domain: 'المكتبية',
-    track: 'lit',
-    folder: '2-أدبي/07-الأنماط_في_Word',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنتاج وثيقة منظّمة في Word (Microsoft 365) باستعمال الأنماط، وإنشاء جدول محتويات تلقائي.',
-  },
-  8: {
-    unit: 8,
-    code: '08–09',
-    title: 'القوالب والمقاطع في Word',
-    titleEn: 'Templates & Sections in Word',
-    domainNo: 2,
-    domain: 'المكتبية',
-    track: 'lit',
-    folder: '2-أدبي/08-09-القوالب_والمقاطع',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنشاء وثيقة انطلاقًا من قالب وحفظ قالبه الخاص، وتقسيم الوثيقة إلى مقاطع بتنسيقات مختلفة (اتجاه الصفحة، الرأس والتذييل، الترقيم).',
+    track: 'common',
+    folder: '2-المكتبية/07-معالج_النصوص_1',
+    sessions: 2, // 4 h: تحرير وتنسيق، جداول، صور وأشكال | قوالب، فواصل ومقاطع، طباعة
+    competency: 'يتحكم في تحرير وثيقة متكاملة.',
+    unitEval: 'إنجاز وثيقة تحوي فواصل ومقاطع.',
   },
   10: {
     unit: 10,
-    title: 'دمج المراسلات',
-    titleEn: 'Mail Merge',
+    title: 'معالج النصوص 2: دمج المراسلات',
+    titleEn: 'Word Processing 2: Mail Merge',
     domainNo: 2,
     domain: 'المكتبية',
-    track: 'lit',
-    folder: '2-أدبي/10-دمج_المراسلات',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنتاج رسائل ودعوات وشهادات مخصّصة لمجموعة من الأشخاص بدمج مستند رئيسي مع مصدر بيانات.',
+    track: 'common',
+    folder: '2-المكتبية/10-معالج_النصوص_2_دمج_المراسلات',
+    sessions: 2, // 4 h
+    competency: 'يتحكم في دمج المراسلات.',
+    unitEval: 'نشاطات متنوعة في الدمج، والإدراج المشروط لنص.',
   },
   11: {
     unit: 11,
-    title: 'الصيغ والدوال في Excel',
-    titleEn: 'Formulas & Functions in Excel',
+    title: 'جداول البيانات 1',
+    titleEn: 'Spreadsheets 1',
     domainNo: 2,
     domain: 'المكتبية',
-    track: 'lit',
-    folder: '2-أدبي/11-الصيغ_والدوال_في_Excel',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنجاز جدول حسابات منظّم في Excel يستعمل الصيغ والمراجع والدوال الأساسية لحل وضعية من محيطه.',
+    track: 'common',
+    folder: '2-المكتبية/11-جداول_البيانات_1',
+    sessions: 2, // 4 h: أوراق العمل، جدول منسق، الصيغ | الدوال الرياضية والمنطقية، الدالة الشرطية
+    competency: 'يسترجع المعارف التي درست في المجدول ويتحكم في إنجاز مصنف.',
+    unitEval: 'إنجاز جداول متنوعة.',
   },
   12: {
     unit: 12,
-    title: 'فرز البيانات في Excel',
-    titleEn: 'Sorting & Filtering Data in Excel',
+    title: 'جداول البيانات 2: فرز وترتيب البيانات',
+    titleEn: 'Spreadsheets 2: Sorting Data',
     domainNo: 2,
     domain: 'المكتبية',
-    track: 'lit',
-    folder: '2-أدبي/12-فرز_البيانات_في_Excel',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من تنظيم قائمة بيانات في Excel بفرزها حسب معيار أو أكثر وتصفيتها لاستخراج المعلومات المطلوبة.',
+    track: 'common',
+    folder: '2-المكتبية/12-جداول_البيانات_2_الفرز',
+    sessions: 1, // 2 h
+    competency: 'أن يتمكن من فرز وترتيب البيانات.',
+    unitEval: 'فرز قائمة من البيانات وفق معايير مختلفة.',
   },
   13: {
     unit: 13,
-    title: 'الارتباطات التشعبية في PowerPoint',
-    titleEn: 'Hyperlinks in PowerPoint',
-    domainNo: 3,
-    domain: 'العروض التقديمية',
-    track: 'lit',
-    folder: '2-أدبي/13-الارتباطات_التشعبية',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إنشاء عرض تقديمي تفاعلي يتنقّل بين شرائحه وموارده بواسطة الارتباطات التشعبية وأزرار الإجراءات.',
+    title: 'العروض التقديمية 1',
+    titleEn: 'Presentations 1',
+    domainNo: 2,
+    domain: 'المكتبية',
+    track: 'common',
+    folder: '2-المكتبية/13-العروض_التقديمية_1',
+    sessions: 2, // 4 h: الواجهة، الشرائح، النصوص والصور | الصوت والفيديو، الانتقال بين الشرائح، الحفظ
+    competency: 'أن ينجز عروضًا أكثر احترافية مدمجًا الصوت، الصور، الفيديو والمؤثرات.',
+    unitEval: 'عرّف بمدينتك، مبيّنًا أهم المعالم المميزة لها.',
   },
   14: {
     unit: 14,
-    title: 'الحركة في العروض التقديمية',
-    titleEn: 'Animations & Transitions',
-    domainNo: 3,
-    domain: 'العروض التقديمية',
-    track: 'lit',
-    folder: '2-أدبي/14-الحركة_في_العروض',
-    sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من إثراء عرض تقديمي بالحركات والانتقالات بشكل هادف ومقتصد، وتقديمه أمام زملائه.',
+    title: 'العروض التقديمية 2',
+    titleEn: 'Presentations 2',
+    domainNo: 2,
+    domain: 'المكتبية',
+    track: 'common',
+    folder: '2-المكتبية/14-العروض_التقديمية_2',
+    sessions: 2, // 4 h: الارتباط التشعبي | الحركة، واختبار QCM
+    competency: 'أن يتمكن من إدراج واستغلال الارتباطات التشعبية.',
+    unitEval: 'صمّم اختبارًا متكونًا من ثلاث أسئلة من نوع متعددة الاختيارات (QCM).',
   },
 
-  // ------------------------------------------------------------------ scientific stream (جذع مشترك علوم وتكنولوجيا)
+  // ------------------------------------------------------------------ تقنيات الويب
+  18: {
+    unit: 18,
+    title: 'المتصفح',
+    titleEn: 'Web Browser',
+    domainNo: 3,
+    domain: 'تقنيات الويب',
+    track: 'common',
+    folder: '3-تقنيات_الويب/18-المتصفح',
+    sessions: 1, // 2 h
+    competency: 'يتعرف على بعض المتصفحات.',
+    unitEval: 'البحث عن أهم المعالم السياحية في الجزائر.',
+  },
+  21: {
+    unit: 21,
+    title: 'إنشاء صفحة ويب',
+    titleEn: 'Building a Web Page (HTML)',
+    domainNo: 3,
+    domain: 'تقنيات الويب',
+    track: 'common',
+    folder: '3-تقنيات_الويب/21-إنشاء_صفحة_ويب',
+    sessions: 4, // 8 h
+    competency: 'يكتسب المتعلم معارف لغة HTML.',
+    unitEval: 'إنشاء صفحة ويب.',
+  },
+  20: {
+    unit: 20,
+    title: 'استغلال أدوات التواصل',
+    titleEn: 'Social Networks',
+    domainNo: 3,
+    domain: 'تقنيات الويب',
+    track: 'common',
+    folder: '3-تقنيات_الويب/20-استغلال_أدوات_التواصل',
+    sessions: 1, // 2 h
+    competency: 'يتعرف على بعض أدوات التواصل الاجتماعي.',
+    unitEval: 'بحث حول سلبيات ومخاطر شبكات التواصل والإنترنت.',
+  },
+  19: {
+    unit: 19,
+    title: 'البريد الإلكتروني',
+    titleEn: 'E-mail',
+    domainNo: 3,
+    domain: 'تقنيات الويب',
+    track: 'common',
+    folder: '3-تقنيات_الويب/19-البريد_الإلكتروني',
+    sessions: 1, // 2 h
+    competency: 'أن يتمكن من استخدام البريد الإلكتروني وتواصله مع زملائه.',
+    unitEval: 'إرسال رسالة إلى خمسة تلاميذ دفعة واحدة.',
+  },
+
+  // ------------------------------------------------------------------ مقدمة في البرمجة (sciences stream)
   15: {
     unit: 15,
     title: 'المخطط الانسيابي',
@@ -139,9 +155,9 @@ module.exports = {
     domainNo: 4,
     domain: 'مقدمة في البرمجة',
     track: 'sci',
-    folder: '1-علمي/15-المخطط_الانسيابي',
+    folder: '4-مقدمة_في_البرمجة_علمي/15-المخطط_الانسيابي',
     sessions: 1,
-    competency: 'أن يتمكّن المتعلّم من تحليل مشكلة بسيطة إلى معطيات ومعالجة ونتائج، وتمثيل حلّها بمخطط انسيابي باستعمال الرموز الموحّدة.',
+    competency: 'أن يتمكّن المتعلّم من تحليل مشكلة بسيطة إلى مدخلات ومعالجة ومخرجات، وتمثيل حلّها بمخطط انسيابي باستعمال الرموز الموحّدة.',
   },
   16: {
     unit: 16,
@@ -150,7 +166,7 @@ module.exports = {
     domainNo: 4,
     domain: 'مقدمة في البرمجة',
     track: 'sci',
-    folder: '1-علمي/16-الخوارزميات',
+    folder: '4-مقدمة_في_البرمجة_علمي/16-الخوارزميات',
     sessions: 2,
     competency: 'أن يتمكّن المتعلّم من كتابة خوارزمية بهيكلها الصحيح (الرأس، التصريحات، الجسم) مستعملًا المتغيرات والثوابت وأنواع البيانات المناسبة.',
   },
@@ -161,7 +177,7 @@ module.exports = {
     domainNo: 4,
     domain: 'مقدمة في البرمجة',
     track: 'sci',
-    folder: '1-علمي/17-التعليمات_الأساسية',
+    folder: '4-مقدمة_في_البرمجة_علمي/17-التعليمات_الأساسية',
     sessions: 4,
     competency: 'أن يتمكّن المتعلّم من حل مشكلة بسيطة بكتابة خوارزمية تستعمل الإسناد والإدخال والإخراج والتعليمات الشرطية والتكرارية، وترجمتها إلى برنامج Python قصير.',
   },

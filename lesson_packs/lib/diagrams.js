@@ -155,7 +155,7 @@ function tree({ root, children = [], leafW = 70 } = {}) {
 
 // ---------------------------------------------------------------- generic: flowchart (vertical, supports if / while)
 // opts: { steps: [ {t:'start'|'end'|'io'|'proc', text}, {t:'if', text, yes:[...], no:[...]}, {t:'while', text, body:[...]} ] }
-const NW = 168, NH = 46, VG = 26;
+const NW = 168, NH = 40, VG = 20;
 function measureSeq(seq) {
   let w = NW, h = 0;
   seq.forEach((s, i) => {
@@ -188,7 +188,11 @@ function shape(s, cx, y) {
   else if (t === 'io') g = `<polygon points="${x + 18},${y} ${x + NW},${y} ${x + NW - 18},${y + NH} ${x},${y + NH}" fill="${hex(fill)}" stroke="${hex(stroke)}" stroke-width="2.2"/>`;
   else if (t === 'if' || t === 'while') g = `<polygon points="${cx},${y - 6} ${x + NW + 6},${y + NH / 2} ${cx},${y + NH + 6} ${x - 6},${y + NH / 2}" fill="${hex(fill)}" stroke="${hex(stroke)}" stroke-width="2.2"/>`;
   else g = `<rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="4" fill="${hex(fill)}" stroke="${hex(stroke)}" stroke-width="2.2"/>`;
-  return g + label(cx, y + NH / 2, s.text, { size: t === 'if' || t === 'while' ? 11.5 : 12.5, color: stroke, ltr: s.ltr });
+  const base = t === 'if' || t === 'while' ? 11.5 : 12.5;
+  const room = t === 'if' || t === 'while' ? NW - 56 : t === 'io' ? NW - 44 : NW - 18;
+  const longest = Math.max(...clean(s.text).split(/\n/).map((l) => l.length));
+  const size = Math.max(8.5, Math.min(base, room / (longest * 0.58)));
+  return g + label(cx, y + NH / 2, s.text, { size, color: stroke, ltr: s.ltr });
 }
 const vline = (x, y1, y2, arrow = true) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${hex(C.ink)}" stroke-width="2" ${arrow ? 'marker-end="url(#ah)"' : ''}/>`;
 function drawSeq(seq, cx, y) {
@@ -222,7 +226,7 @@ function drawNode(s, cx, y) {
   if (s.t === 'while') {
     let out = shape(s, cx, y);
     const by = y + NH + VG;
-    out += vline(cx, y + NH + 6, by - 2) + label(cx + 16, y + NH + 14, 'نعم', { size: 11, color: C.green });
+    out += vline(cx, y + NH + 6, by - 2) + label(cx - 20, y + NH + 15, 'نعم', { size: 11, color: C.green });
     const b = drawSeq(s.body || [], cx, by);
     out += b.svg;
     const left = cx - m.w / 2 + 10, right = cx + m.w / 2 - 10;
@@ -240,24 +244,27 @@ function flow({ steps = [] } = {}) {
   return svg(w, h, drawSeq(steps, w / 2, 12).svg);
 }
 
-// Flowchart symbol legend
+// Flowchart symbol legend: the six symbols, an example inside each, the shape name below.
 function flowSymbols() {
   const items = [
-    { t: 'start', text: 'بداية / نهاية', name: 'المستطيل الدائري' },
-    { t: 'io', text: 'إدخال / إخراج', name: 'متوازي الأضلاع' },
-    { t: 'proc', text: 'معالجة', name: 'المستطيل' },
-    { t: 'if', text: 'شرط؟', name: 'المعيّن' },
+    { t: 'start', text: 'بداية', name: 'شكل بيضوي' },
+    { t: 'io', text: 'Read(x)', ltr: true, name: 'متوازي أضلاع' },
+    { t: 'proc', text: 'y ← x * 2', ltr: true, name: 'مستطيل' },
+    { t: 'if', text: 'x > 0 ?', ltr: true, name: 'معيّن' },
+    { t: 'line', name: 'سهم' },
+    { t: 'conn', text: 'A', name: 'دائرة صغيرة' },
   ];
-  const w = 4 * 190, h = 120;
+  const colW = 214, rowH = 104, w = 3 * colW, h = 2 * rowH + 4;
   let body = '';
   items.forEach((it, i) => {
-    const cx = w - 95 - i * 190;
-    body += shape(it, cx, 14);
-    body += label(cx, 92, it.name, { size: 12.5, color: C.muted, weight: 600 });
+    const cx = w - colW / 2 - (i % 3) * colW; // right-to-left reading order
+    const y = 12 + Math.floor(i / 3) * rowH;
+    if (it.t === 'line') body += `<line x1="${cx + 60}" y1="${y + NH / 2}" x2="${cx - 60}" y2="${y + NH / 2}" stroke="${hex(C.ink)}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+    else if (it.t === 'conn') body += `<circle cx="${cx}" cy="${y + NH / 2}" r="17" fill="${hex(C.sand)}" stroke="${hex(C.ink)}" stroke-width="2.2"/>` + label(cx, y + NH / 2, it.text, { size: 13, color: C.ink, ltr: true });
+    else body += shape(it, cx, y);
+    body += label(cx, y + NH + 22, it.name, { size: 12.5, color: C.muted, weight: 600 });
   });
-  body += `<line x1="20" y1="${h - 6}" x2="120" y2="${h - 6}" stroke="${hex(C.ink)}" stroke-width="2" marker-end="url(#ah)"/>`;
-  body += label(170, h - 6, 'سهم: اتجاه السير', { size: 12, color: C.muted, weight: 600 });
-  return svg(w, h + 4, body);
+  return svg(w, h, body);
 }
 
 // ---------------------------------------------------------------- generic: spreadsheet grid

@@ -18,6 +18,9 @@ Everything lives in `lesson_packs/` (see its `README.md` for the Arabic user gui
 - Word COM automation may hang on this machine (a pending Word dialog). Do not use Word automation; preview a .docx with `node lesson_packs/tools/docx-preview.js <file> <prefix>`. If a stray `WINWORD.EXE /Automation` process is left, stop only that process.
 - Arabic file names get mangled on the PowerShell command line: pass them through UTF-8 list files (see `tools/embed-fonts.ps1`) or copy to ASCII names in a scratch folder before converting.
 
+## Official reference
+The teacher wants every pack to follow the official التدرج السنوي (Sept 2022, 1AS جذع مشترك آداب): `archive/legacy-reference/sources/التدرج_السنوي_2022_آداب.pdf`. Unit names, hours (`sessions` = hours / 2), the target competency (`competency`) and the end-of-unit evaluation (`unitEval`) in `lesson_packs/units.js` use its wording; session objectives and assessments must reflect its «الأهداف التعليمية» and «التقويم المرحلي». The lettres stream has no programming domain; units 15–17 are for the sciences stream (its progression has not been supplied). Read the PDF before adding or restructuring a unit.
+
 ## Writing a session (house rules agreed with the teacher)
 - Structure mirrors the teacher's reference: header, الوضعية الانطلاقية + الأهداف, numbered sections (numbers continue across a unit) built from `activity` → `conclude` (أستنتج) → `practice` (أتدرّب), then خلاصة table, تقويم (`answer` blocks), مصطلحات. Copy the shape of `content/06-1-T.js` (theory) and `content/06-2-P.js` (practical).
 - `[[...]]` = words students must memorise (red in teacher copy and slides, blanks in student copy). `**bold**`, `` `code` `` (LTR).
