@@ -33,6 +33,7 @@ The teacher wants every pack to follow the official التدرج السنوي (S
 - Pseudocode follows `.agents/rules/pseudocode_conventions.md`; office steps follow `.agents/rules/office_conventions.md`.
 - Messages shown to the user are Arabic in pseudocode and in Python (`Write("المجموع = ", s)`, `print("المعدل:", avg)`), and each message starts with Arabic text so numbers stay in reading order on screen. A quoted Arabic string is rendered as one right-to-left unit automatically.
 - Unit 17 practical sessions use Python in IDLE (teacher's decision, 2026-12-01), unlike the source lesson where Python is optional enrichment. Do not convert them to Algobox or the site's algorithm lab unless asked.
+- Sample files the sessions tell the teacher to prepare live in `lesson_packs/samples/` (generator `samples/build.js`, PowerPoint post-step `samples/post.ps1`); when a session names a new teacher-prepared file, add it there and to `samples/README.md`.
 - Unit metadata (title, competency, track, folder, weeks, optional `code` like `08–09`) is in `units.js`; school/teacher/year/palette in `config.js`.
 
 ## Verify before reporting

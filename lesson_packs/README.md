@@ -65,3 +65,7 @@ node lesson_packs/build.js --only=sheet    # الأوراق فقط (memo, sheet,
 - `node tools/diagram-gallery.js out.png`: كل أنواع المخططات في صورة واحدة.
 - `node tools/docx-preview.js file.docx prefix`: صور للمذكرة (أتمتة Word قد لا تعمل على بعض الأجهزة).
 - `tools/office-to-pdf.ps1` + `pdftoppm`: صور للعروض عبر PowerPoint.
+
+## ملفات نموذجية للحصص
+
+الملفات التي تطلب الحصص من الأستاذ تحضيرها (مقالات Word، مصنفات Excel، عروض PowerPoint بحركاتها وروابطها) موجودة في `samples/`، ومولّدها `samples/build.js`. التفاصيل وما ينقصها (الفيديو، الصور الحقيقية) في `samples/README.md`.
