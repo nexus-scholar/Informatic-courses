@@ -32,7 +32,7 @@ module.exports = {
             ],
             [
               { type: 'sub', text: 'Python' },
-              { type: 'code', text: 'n = int(input("n? "))\nfor i in [[range(1, 11)]]:\n    print(n, "x", i, "=", n * i)' },
+              { type: 'code', text: 'n = int(input("العدد: "))\nfor i in [[range(1, 11)]]:\n    print(n, "x", i, "=", n * i)' },
             ],
           ],
         },
@@ -43,7 +43,7 @@ module.exports = {
             'لا توجد `EndFor`: نهاية الحلقة تُعرف بنهاية [[الإزاحة]].',
           ],
         },
-        { type: 'practice', text: 'شغّل البرنامج من أجل n = 7، ثم عدّله ليصل الجدول إلى 12. كم سطرًا غيّرت؟' },
+        { type: 'practice', text: 'شغّل البرنامج من أجل n = 7، ثم عدّله ليصل الجدول إلى 12. كم سطرًا غيّرت؟ [[سطرًا واحدًا]].' },
       ],
     },
     {
@@ -55,7 +55,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: 'total = [[0]]\ncount = [[0]]\nfor i in range(1, 6):\n    goals = int(input("Goals? "))\n    total = [[total + goals]]\n    if goals >= 3:\n        count = [[count + 1]]\nprint("Total:", total)\nprint("Average:", total / 5)\nprint("3+ goals:", count)' },
+              { type: 'code', text: 'total = [[0]]\ncount = [[0]]\nfor i in range(1, 6):\n    goals = int(input("الأهداف: "))\n    total = [[total + goals]]\n    if goals >= 3:\n        count = [[count + 1]]\nprint("المجموع:", total)\nprint("المعدل:", total / 5)\nprint("مباريات بثلاثة أهداف فأكثر:", count)' },
             ],
             [
               {
@@ -109,7 +109,7 @@ module.exports = {
     items: [
       { type: 'answer', q: '1) كم مرة تُنفّذ `for i in range(1, 8):` ؟ وما آخر قيمة يأخذها i ؟', a: '7 مرات، وآخر قيمة هي 7.' },
       { type: 'p', text: '**2) أكمل برنامجًا يقرأ 4 نقاط ويُظهر مجموعها:**' },
-      { type: 'code', text: 's = [[0]]\nfor i in range([[1, 5]]):\n    x = float(input("Grade? "))\n    s = [[s + x]]\nprint(s)' },
+      { type: 'code', text: 's = [[0]]\nfor i in range([[1, 5]]):\n    x = float(input("النقطة: "))\n    s = [[s + x]]\nprint(s)' },
     ],
   },
 

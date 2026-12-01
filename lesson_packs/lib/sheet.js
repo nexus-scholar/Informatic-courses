@@ -2,7 +2,7 @@ const fonts = require('./fonts');
 const fs = require('fs');
 // Teacher (complete) and student (fill-in) lesson sheets as printable HTML -> PDF.
 const cfg = require('../config');
-const { parse, splitDir } = require('./markup');
+const { parse, splitDir, codeParts } = require('./markup');
 const diagrams = require('./diagrams');
 const C = cfg.colors;
 
@@ -22,8 +22,13 @@ function inline(str) {
 }
 
 // Inside left-to-right code, isolate Arabic phrases so tags keep their order and letters join.
-const AR = /([؀-ۿﭐ-﷿ﹰ-﻿](?:[؀-ۿﭐ-﷿ﹰ-﻿ً-ٟ ،.!?:]*[؀-ۿﭐ-﷿ﹰ-﻿ً-ٟ])?)/g;
-const isolateArabic = (html) => html.split(/(<[^>]+>)/).map((p) => (p.startsWith('<') ? p : p.replace(AR, '<bdi class="ar" dir="rtl">$1</bdi>'))).join('');
+// Arabic inside code: each Arabic phrase (or the whole content of a quoted Arabic string) is isolated
+// right-to-left so the surrounding code keeps its left-to-right order.
+const isolateArabic = (html) =>
+  html
+    .split(/(<[^>]+>)/)
+    .map((p) => (p.startsWith('<') ? p : codeParts(p.replace(/&quot;/g, '"')).map((c) => (c.ar ? `<bdi class="ar" dir="rtl">${c.text}</bdi>` : c.text.replace(/"/g, '&quot;'))).join('')))
+    .join('');
 
 const label = (txt, cls) => `<span class="lbl ${cls}">${txt}</span>`;
 

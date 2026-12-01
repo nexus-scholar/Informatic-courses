@@ -61,11 +61,11 @@ module.exports = {
           blocks: [
             [
               { type: 'sub', text: 'الخوارزمية' },
-              { type: 'code', text: 'Read(n)\ntotal ← 0\npassed ← 0\nbest ← 0\nFor i ← 1 To n Do\n    Read(grade)\n    total ← [[total + grade]]\n    If grade ≥ 10 Then\n        passed ← [[passed + 1]]\n    EndIf\n    If [[grade > best]] Then\n        best ← grade\n    EndIf\nEndFor\nWrite(passed, total / n, best)' },
+              { type: 'code', text: 'Read(n)\ntotal ← 0\npassed ← 0\nbest ← 0\nFor i ← 1 To n Do\n    Read(grade)\n    total ← [[total + grade]]\n    If grade ≥ 10 Then\n        passed ← [[passed + 1]]\n    EndIf\n    If [[grade > best]] Then\n        best ← grade\n    EndIf\nEndFor\nWrite("الناجحون: ", passed)\nWrite("المعدل: ", total / n)\nWrite("أحسن نقطة: ", best)' },
             ],
             [
               { type: 'sub', text: 'Python' },
-              { type: 'code', text: 'n = int(input("n? "))\ntotal = 0\npassed = 0\nbest = 0\nfor i in range(1, n + 1):\n    grade = float(input("Grade? "))\n    total = total + grade\n    if grade >= 10:\n        passed = passed + 1\n    if grade > best:\n        best = grade\nprint("Passed:", passed)\nprint("Average:", total / n)\nprint("Best:", best)' },
+              { type: 'code', text: 'n = int(input("عدد التلاميذ: "))\ntotal = 0\npassed = 0\nbest = 0\nfor i in range(1, n + 1):\n    grade = float(input("النقطة: "))\n    total = total + grade\n    if grade >= 10:\n        passed = passed + 1\n    if grade > best:\n        best = grade\nprint("الناجحون:", passed)\nprint("المعدل:", total / n)\nprint("أحسن نقطة:", best)' },
             ],
           ],
         },

@@ -4,7 +4,7 @@ module.exports = {
   kind: 'practice',
   session: 1,
   partTitle: 'القراءة والكتابة: من الخوارزمية إلى Python',
-  prior: 'التعليمة، التنفيذ المتسلسل، الإسناد وجدول التتبع (الحصة النظرية 1)، div وmod (الوحدة 16).',
+  prior: 'التعليمة، التنفيذ المتسلسل، الإسناد وجدول التتبع (الحصة النظرية 1)، div وmod (وحدة الخوارزميات).',
   materials: ['حواسيب المخبر مع Python (IDLE) أو Algobox', 'جهاز العرض', 'ورقة العمل'],
 
   situation:
@@ -37,7 +37,7 @@ module.exports = {
           type: 'table',
           head: ['التعليمة', 'ما يظهر على الشاشة', 'التفسير'],
           rows: [
-            ['`Write("Hello")`', '[[Hello]]', 'ما بين المزدوجتين [[نص يُكتب حرفيًا]]'],
+            ['`Write("مرحبا")`', '[[مرحبا]]', 'ما بين المزدوجتين [[نص يُكتب حرفيًا]]'],
             ['`Write(x)`', '[[4]]', 'اسم متغير: تُكتب [[قيمته]]'],
             ['`Write("x")`', '[[x]]', 'الحرف x نفسه لا قيمته'],
             ['`Write(5 - 3)`', '[[2]]', 'عبارة [[تُحسب]] ثم تُكتب'],
@@ -56,11 +56,11 @@ module.exports = {
           blocks: [
             [
               { type: 'sub', text: 'الخوارزمية' },
-              { type: 'code', text: 'Algorithm ConvertDuration\nVar\n    duration, h, m : Integer\nBegin\n    Write("Minutes?")\n    Read(duration)\n    h ← duration div 60\n    m ← duration mod 60\n    Write(h, " h ", m, " min")\nEnd' },
+              { type: 'code', text: 'Algorithm ConvertDuration\nVar\n    duration, h, m : Integer\nBegin\n    Write("المدة بالدقائق: ")\n    Read(duration)\n    h ← duration div 60\n    m ← duration mod 60\n    Write("المدة: ", h, " سا و ", m, " د")\nEnd' },
             ],
             [
               { type: 'sub', text: 'البرنامج في Python' },
-              { type: 'code', text: 'd = [[int(input]]("Minutes? "))\nh = d [[//]] 60\nm = d [[%]] 60\n[[print]](h, "h", m, "min")' },
+              { type: 'code', text: 'duration = [[int(input]]("المدة بالدقائق: "))\nh = duration [[//]] 60\nm = duration [[%]] 60\n[[print]]("المدة:", h, "سا و", m, "د")' },
             ],
           ],
         },
@@ -77,7 +77,7 @@ module.exports = {
         {
           type: 'steps',
           title: 'تشغيل البرنامج في IDLE',
-          items: [['Start › IDLE', 'نفتح Python'], ['File › New File', 'ملف جديد'], ['Type the code', 'نكتب البرنامج'], ['File › Save', 'نحفظ duree.py'], ['Run › Run Module (F5)', 'نشغّل', true]],
+          items: [['Start › IDLE', 'نفتح Python'], ['File › New File', 'ملف جديد'], ['Type the code', 'نكتب البرنامج'], ['File › Save', 'نحفظ duration.py'], ['Run › Run Module (F5)', 'نشغّل', true]],
         },
         { type: 'practice', text: 'شغّل البرنامج بالقيم 135 ثم 59 ثم 60 واكتب النتيجة في الجدول، ثم تحقّق منها بيدك.' },
         {
@@ -85,9 +85,9 @@ module.exports = {
           head: ['المدخل duration', 'h', 'm', 'ما يظهر على الشاشة'],
           rowHead: false,
           rows: [
-            ['135', '[[2]]', '[[15]]', '[[‎2 h 15 min]]'],
-            ['59', '[[0]]', '[[59]]', '[[‎0 h 59 min]]'],
-            ['60', '[[1]]', '[[0]]', '[[‎1 h 0 min]]'],
+            ['135', '[[2]]', '[[15]]', '[[المدة: 2 سا و 15 د]]'],
+            ['59', '[[0]]', '[[59]]', '[[المدة: 0 سا و 59 د]]'],
+            ['60', '[[1]]', '[[0]]', '[[المدة: 1 سا و 0 د]]'],
           ],
         },
         {
@@ -115,7 +115,7 @@ module.exports = {
     items: [
       { type: 'answer', q: '1) إذا كانت x = 7، ماذا تُظهر `Write("x")` ؟ وماذا تُظهر `Write(x)` ؟', a: 'الأولى تُظهر الحرف x لأنه نص بين مزدوجتين، والثانية تُظهر 7 وهي قيمة المتغير.' },
       { type: 'p', text: '**2) اكتب برنامج Python يقرأ طول مستطيل وعرضه ويُظهر مساحته.**' },
-      { type: 'code', text: 'length = [[int(input("Length? "))]]\nwidth = [[int(input("Width? "))]]\n[[print("Area:", length * width)]]' },
+      { type: 'code', text: 'length = [[int(input("الطول: "))]]\nwidth = [[int(input("العرض: "))]]\n[[print("المساحة:", length * width)]]' },
     ],
   },
 

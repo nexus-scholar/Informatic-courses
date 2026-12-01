@@ -2,7 +2,7 @@
 // Students copy the coloured key words onto their fill-in sheet.
 const PptxGenJS = require('pptxgenjs');
 const cfg = require('../config');
-const { parse, plain, splitDir } = require('./markup');
+const { parse, plain, splitDir, codeParts } = require('./markup');
 const C = cfg.colors;
 const F = cfg.fonts.deck;
 
@@ -17,9 +17,13 @@ const BODY = 21, NOTE = 19, SMALL = 17; // projection sizes: students copy from 
 // expression ("x = -b / a", "Read(x)", "RJ45") goes into ONE en-US run wrapped in LRE…PDF marks:
 // PowerPoint orders neutral characters by the run's language, so splitting an expression into
 // several runs flips it ("2 * x ← y"). en-US also keeps Western digits.
-const LRE = String.fromCharCode(0x202a), PDF = String.fromCharCode(0x202c);
+const LRE = String.fromCharCode(0x202a), RLE = String.fromCharCode(0x202b), PDF = String.fromCharCode(0x202c);
 function textRuns(str, o = {}) {
   const out = [];
+  // A text that is ONE instruction with an Arabic message, e.g. `Write("المجموع = ", s)` in a table
+  // cell: PowerPoint orders runs by paragraph direction, so the paragraph itself must be left-to-right.
+  const all = parse(str);
+  if (o.rtl !== false && all.length === 1 && all[0].code && /[؀-ۿ]/.test(all[0].text)) return textRuns(str, { ...o, rtl: false });
   for (const r of parse(str)) {
     const options = {
       bold: !!(o.bold || r.bold || r.key),
@@ -31,10 +35,8 @@ function textRuns(str, o = {}) {
       // code block: Latin in Consolas, Arabic phrases in the deck font (joined letters)
       // newlines are emitted as explicit breakLine runs (pptxgenjs mis-splits "\n" inside mixed runs)
       r.text.split('\n').forEach((line, li, lines) => {
-        for (const part of line.split(/([؀-ۿ][؀-ۿً-ٟ ،]*)/)) {
-          if (!part) continue;
-          const ar = /[؀-ۿ]/.test(part);
-          out.push({ text: part, options: { ...options, fontFace: ar ? F : 'Consolas', lang: ar ? 'ar-DZ' : 'en-US' } });
+        for (const part of codeParts(line)) {
+          out.push({ text: part.ar ? RLE + part.text + PDF : part.text, options: { ...options, fontFace: part.ar ? F : 'Consolas', lang: part.ar ? 'ar-DZ' : 'en-US' } });
         }
         if (li < lines.length - 1) out.push({ text: '', options: { ...options, fontFace: 'Consolas', breakLine: true } });
       });
@@ -130,9 +132,10 @@ function splitGeom(b, raster) {
   const di = b.blocks.findIndex((c) => c.length === 1 && c[0].type === 'diagram');
   const diagram = b.blocks[di][0], text = b.blocks[1 - di];
   const img = raster(diagram.name, diagram.opts);
-  const maxH = BOTTOM - TOP - 0.1;
+  const cap = diagram.caption ? 0.42 : 0;
+  const maxH = BOTTOM - TOP - 0.1 - cap;
   const dw = Math.min(RW * 0.44, Math.max(3.2, maxH * img.ratio));
-  const diagH = Math.min(maxH, dw / img.ratio) + (diagram.caption ? 0.42 : 0);
+  const diagH = Math.min(maxH, dw / img.ratio) + cap;
   const tw = RW - dw - 0.35;
   const tx = RX + dw + 0.35, dx = RX; // text on the right (read first), diagram on the left
   const textH = inRegion(tx, tw, () => text.reduce((a, t) => a + measure(t, raster) + (t.type === 'sub' ? 0.02 : 0.18), 0));

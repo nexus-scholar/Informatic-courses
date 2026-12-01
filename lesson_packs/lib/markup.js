@@ -61,4 +61,24 @@ function splitDir(text) {
   return out;
 }
 
-module.exports = { parse, plain, splitDir };
+// Code text -> [{ text, ar }]. A quoted string that contains Arabic is ONE right-to-left part
+// (its punctuation and spaces included), so `Write("المجموع = ", s)` keeps the "=" on the correct
+// side of the word; any other Arabic phrase is a part of its own.
+const AR_CH = '؀-ۿ';
+const CODE_AR = new RegExp('"([^"\n]*[' + AR_CH + '][^"\n]*)"|([' + AR_CH + '](?:[' + AR_CH + ' ،]*[' + AR_CH + '])?)', 'g');
+function codeParts(text) {
+  const out = [];
+  let last = 0, mm;
+  const push = (t, ar) => { if (t) out.push({ text: t, ar }); };
+  CODE_AR.lastIndex = 0;
+  while ((mm = CODE_AR.exec(text))) {
+    push(text.slice(last, mm.index), false);
+    if (mm[1] !== undefined) { push('"', false); push(mm[1], true); push('"', false); }
+    else push(mm[2], true);
+    last = mm.index + mm[0].length;
+  }
+  push(text.slice(last), false);
+  return out;
+}
+
+module.exports = { parse, plain, splitDir, codeParts };

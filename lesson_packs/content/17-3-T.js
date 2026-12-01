@@ -41,7 +41,7 @@ module.exports = {
               {
                 type: 'diagram',
                 name: 'flow',
-                opts: { steps: [{ t: 'proc', text: 'i ← 1', ltr: true }, { t: 'while', text: 'i ≤ n ؟', body: [{ t: 'proc', text: 'instructions', ltr: true }, { t: 'proc', text: 'i ← i + 1', ltr: true }] }] },
+                opts: { steps: [{ t: 'proc', text: 'i ← 1', ltr: true }, { t: 'while', text: 'i ≤ n ?', ltr: true, body: [{ t: 'proc', text: 'instructions', ltr: true }, { t: 'proc', text: 'i ← i + 1', ltr: true }] }] },
                 caption: 'ما تفعله For في الخفاء',
               },
             ],
@@ -93,7 +93,7 @@ module.exports = {
           ],
         },
         { type: 'note', tone: 'warn', title: 'قاعدة ذهبية', text: 'لو كتبنا `S ← 0` [[داخل الحلقة]] لعاد المجمّع إلى الصفر في كل دورة!' },
-        { type: 'practice', text: 'بتغيير العدد 5 إلى 100 نحصل على مجموع الأعداد من 1 إلى 100. كم سطرًا أضفنا؟' },
+        { type: 'practice', text: 'بتغيير العدد 5 إلى 100 نحصل على مجموع الأعداد من 1 إلى 100. كم سطرًا أضفنا؟ [[ولا سطرًا واحدًا]].' },
       ],
     },
   ],

@@ -79,7 +79,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: 'age = int(input("Age? "))\nif age < 6 [[or]] age >= 60[[:]]\n    price = 0\n[[else:]]\n    price = 25\nprint("Price:", price)' },
+              { type: 'code', text: 'age = int(input("السن: "))\nif age < 6 [[or]] age >= 60[[:]]\n    price = 0\n[[else:]]\n    price = 25\nprint("الثمن:", price)' },
             ],
             [
               {
@@ -134,7 +134,7 @@ module.exports = {
     items: [
       { type: 'answer', q: '1) اكتب شرطًا يكون صحيحًا عندما تكون درجة الحرارة t بين 18 و25 (مع الحدّين).', a: 't ≥ 18 AND t ≤ 25' },
       { type: 'p', text: '**2) أكمل الخوارزمية التي تقرأ أهداف فريقين وتُظهر النتيجة:**' },
-      { type: 'code', text: 'Read(goalsA, goalsB)\nIf goalsA > goalsB Then\n    Write("Team A wins")\nElse\n    If [[goalsB > goalsA]] Then\n        Write([["Team B wins"]])\n    Else\n        Write([["Draw"]])\n    EndIf\nEndIf' },
+      { type: 'code', text: 'Read(goalsA, goalsB)\nIf goalsA > goalsB Then\n    Write("فاز الفريق الأول")\nElse\n    If [[goalsB > goalsA]] Then\n        Write([["فاز الفريق الثاني"]])\n    Else\n        Write([["تعادل"]])\n    EndIf\nEndIf' },
     ],
   },
 

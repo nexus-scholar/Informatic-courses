@@ -4,7 +4,7 @@ module.exports = {
   kind: 'theory',
   session: 2,
   partTitle: 'التعليمة الشرطية: إذا… وإلا',
-  prior: 'الإسناد، القراءة والكتابة، جدول التتبع (الأسبوع 1)، عمليات المقارنة وmod (الوحدة 16)، رمز المعيّن في المخطط الانسيابي (الوحدة 15).',
+  prior: 'الإسناد، القراءة والكتابة، جدول التتبع (الأسبوع 1)، عمليات المقارنة وmod (وحدة الخوارزميات)، رمز المعيّن في المخطط الانسيابي (وحدة المخطط الانسيابي).',
   materials: ['جهاز العرض', 'السبورة', 'ورقة الدرس'],
 
   situation:
@@ -36,13 +36,13 @@ module.exports = {
           blocks: [
             [
               { type: 'code', text: 'If condition Then\n    instructions\nEndIf' },
-              { type: 'code', text: 'Read(level)\nIf level < 20 Then\n    Write("Low battery")\nEndIf\nWrite(level)' },
+              { type: 'code', text: 'Read(level)\nIf level < 20 Then\n    Write("البطارية ضعيفة")\nEndIf\nWrite(level)' },
             ],
             [
               {
                 type: 'diagram',
                 name: 'flow',
-                opts: { steps: [{ t: 'io', text: 'Read(level)', ltr: true }, { t: 'if', text: 'level < 20 ؟', yes: [{ t: 'io', text: 'Write("Low battery")', ltr: true }], no: [] }, { t: 'io', text: 'Write(level)', ltr: true }] },
+                opts: { steps: [{ t: 'io', text: 'Read(level)', ltr: true }, { t: 'if', text: 'level < 20 ?', ltr: true, yes: [{ t: 'io', text: 'Write("البطارية ضعيفة")', ltr: true }], no: [] }, { t: 'io', text: 'Write(level)', ltr: true }] },
               },
             ],
           ],
@@ -59,7 +59,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: 'Read(avg)\nIf avg ≥ 10 Then\n    Write("Pass")\nElse\n    Write("Fail")\nEndIf' },
+              { type: 'code', text: 'Read(avg)\nIf avg ≥ 10 Then\n    Write("ناجح")\nElse\n    Write("راسب")\nEndIf' },
               {
                 type: 'conclude',
                 text: 'طريقان [[لا ثالث لهما]]: إذا كان الشرط صحيحًا يُنفّذ فرع [[Then]] فقط، وإلا يُنفّذ فرع [[Else]] فقط.',
@@ -69,7 +69,7 @@ module.exports = {
               {
                 type: 'diagram',
                 name: 'flow',
-                opts: { steps: [{ t: 'io', text: 'Read(avg)', ltr: true }, { t: 'if', text: 'avg ≥ 10 ؟', yes: [{ t: 'io', text: 'Write("Pass")', ltr: true }], no: [{ t: 'io', text: 'Write("Fail")', ltr: true }] }] },
+                opts: { steps: [{ t: 'io', text: 'Read(avg)', ltr: true }, { t: 'if', text: 'avg ≥ 10 ?', ltr: true, yes: [{ t: 'io', text: 'Write("ناجح")', ltr: true }], no: [{ t: 'io', text: 'Write("راسب")', ltr: true }] }] },
               },
             ],
           ],
@@ -79,9 +79,9 @@ module.exports = {
           head: ['avg', 'الشرط avg ≥ 10', 'الفرع المنفّذ', 'الشاشة'],
           rowHead: false,
           rows: [
-            ['13.5', '[[True]]', '[[Then]]', '[[Pass]]'],
-            ['9.75', '[[False]]', '[[Else]]', '[[Fail]]'],
-            ['10', '[[True]]', '[[Then]]', '[[Pass]]'],
+            ['13.5', '[[True]]', '[[Then]]', '[[ناجح]]'],
+            ['9.75', '[[False]]', '[[Else]]', '[[راسب]]'],
+            ['10', '[[True]]', '[[Then]]', '[[ناجح]]'],
           ],
         },
         { type: 'note', tone: 'tip', title: 'اختبر دائمًا القيمة الحدّية', text: 'القيمة 10 هي [[القيمة الحدّية]]: فيها تختبئ الأخطاء، كأن تكتب `>` بدل `≥`.' },
@@ -90,7 +90,7 @@ module.exports = {
           type: 'split',
           blocks: [
             [
-              { type: 'code', text: 'If grade ≥ 16 Then\n    Write("Excellent")\nElse\n    If grade ≥ 12 Then\n        Write("Good")\n    Else\n        Write("Below good")\n    EndIf\nEndIf' },
+              { type: 'code', text: 'If grade ≥ 16 Then\n    Write("ممتاز")\nElse\n    If grade ≥ 12 Then\n        Write("جيد")\n    Else\n        Write("دون الجيد")\n    EndIf\nEndIf' },
             ],
             [
               {
@@ -104,7 +104,7 @@ module.exports = {
                 type: 'table',
                 head: ['grade', 'الشاشة'],
                 rowHead: false,
-                rows: [['17', '[[Excellent]] (ممتاز)'], ['13', '[[Good]] (جيد)'], ['9.5', '[[Below good]]']],
+                rows: [['17', '[[ممتاز]]'], ['13', '[[جيد]]'], ['9.5', '[[دون الجيد]]']],
               },
             ],
           ],
@@ -129,8 +129,8 @@ module.exports = {
     title: 'تقويم: أوظّف ما تعلّمت',
     items: [
       { type: 'p', text: 'اكتب خوارزمية تقرأ عددًا n وتُظهر «موجب» أو «سالب» أو «معدوم».' },
-      { type: 'code', text: 'Read(n)\nIf n > 0 Then\n    Write("Positive")\nElse\n    If [[n < 0]] Then\n        Write([["Negative"]])\n    Else\n        Write([["Zero"]])\n    EndIf\nEndIf' },
-      { type: 'answer', q: 'ماذا يظهر من أجل n = 0 ؟ ولماذا؟', a: 'يظهر Zero (معدوم) لأن الشرطين n > 0 وn < 0 خاطئان معًا فيُنفّذ آخر فرع Else.' },
+      { type: 'code', text: 'Read(n)\nIf n > 0 Then\n    Write("موجب")\nElse\n    If [[n < 0]] Then\n        Write([["سالب"]])\n    Else\n        Write([["معدوم"]])\n    EndIf\nEndIf' },
+      { type: 'answer', q: 'ماذا يظهر من أجل n = 0 ؟ ولماذا؟', a: 'يظهر «معدوم» لأن الشرطين n > 0 وn < 0 خاطئان معًا فيُنفّذ آخر فرع Else.' },
     ],
   },
 
